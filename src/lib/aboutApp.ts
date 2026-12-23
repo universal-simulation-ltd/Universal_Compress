@@ -13,6 +13,7 @@ export const REPO_URL = 'https://github.com/universal-simulation-ltd/Universal_C
 export const ABOUT: AboutAppConfig = {
   repo:    REPO_URL,
   proof:   'https://github.com/universal-simulation-ltd/Universal_Compress/blob/main/PRIVACY.md',
+  licence: 'AGPL-3.0',
   subject: 'Your files',
   plural:  true,
   version: __APP_VERSION__,

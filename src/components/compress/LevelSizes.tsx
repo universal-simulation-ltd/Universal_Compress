@@ -1,7 +1,8 @@
 import { formatBytes, savingPercent } from '../../lib/layout'
 import type { FileKind } from '../../lib/kinds'
 import { useCompressStore } from '../../stores/compressStore'
-import { LEVELS, type Level } from '../../lib/types'
+import type { Level } from '../../lib/types'
+import { useT } from '../../i18n'
 import { useLevelEstimates } from './useLevelEstimates'
 
 /**
@@ -18,6 +19,7 @@ import { useLevelEstimates } from './useLevelEstimates'
  * number and should pay for one, not three. See `useLevelEstimates`.
  */
 export function useLevelSizes(kind: FileKind, expanded = true) {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const estimates = useLevelEstimates(kind, expanded)
   const settings = useCompressStore((s) => s[kind])
@@ -27,51 +29,48 @@ export function useLevelSizes(kind: FileKind, expanded = true) {
 
   const sub = (level: Level): string | null => {
     const e = estimates[level]
-    if (e.state === 'ready') return `≈ ${formatBytes(e.bytes)}`
+    if (e.state === 'ready') return `≈ ${formatBytes(t, e.bytes)}`
     if (e.state === 'working') return '…'
     return null
   }
 
   const selected = estimates[settings.level]
+  const saved = selected.state === 'ready' ? savingPercent(sourceBytes, selected.bytes) : 0
   const note =
     selected.state === 'ready' && sourceBytes > 0 ? (
       <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-700 dark:text-slate-200">≈ {formatBytes(selected.bytes)}</span>{' '}
-        from {formatBytes(sourceBytes)}
-        {savingPercent(sourceBytes, selected.bytes) >= 3 ? (
-          <>
-            {' — '}
-            <span className="font-semibold text-[#166534] dark:text-emerald-400">
-              {savingPercent(sourceBytes, selected.bytes)}% smaller
-            </span>
-          </>
-        ) : (
-          <> — already about as small as it goes</>
+        {t.rich(
+          saved >= 3 ? 'sizes.note_smaller' : 'sizes.note_same',
+          {
+            new: <span className="font-semibold text-slate-700 dark:text-slate-200">≈ {formatBytes(t, selected.bytes)}</span>,
+            saving: (
+              <span className="font-semibold text-[#166534] dark:text-emerald-400">{t('sizes.smaller', { pct: t.pct(saved) })}</span>
+            ),
+          },
+          { old: formatBytes(t, sourceBytes) },
         )}
       </p>
     ) : null
 
   // The shut panel's whole account of itself: what it is set to, what that
-  // costs, and what it saves. LEVELS holds the capitalised label so this cannot
-  // drift from the buttons underneath.
-  const levelLabel = LEVELS.find((l) => l.value === settings.level)?.label ?? settings.level
-  const saved = selected.state === 'ready' ? savingPercent(sourceBytes, selected.bytes) : 0
+  // costs, and what it saves. The same `levels.*` names as the buttons
+  // underneath, so the two cannot drift.
   const summary = (
     <>
-      <span className="font-semibold text-slate-600 dark:text-slate-300">{levelLabel}</span>
+      <span className="font-semibold text-slate-600 dark:text-slate-300">{t(`levels.${settings.level}`)}</span>
       {selected.state === 'ready' && (
         <>
           {' · '}
-          <span className="tabular-nums">≈ {formatBytes(selected.bytes)}</span>
+          <span className="tabular-nums">≈ {formatBytes(t, selected.bytes)}</span>
           {saved >= 3 && (
             <>
               {' · '}
-              <span className="font-semibold text-[#166534] dark:text-emerald-400">{saved}% smaller</span>
+              <span className="font-semibold text-[#166534] dark:text-emerald-400">{t('sizes.smaller', { pct: t.pct(saved) })}</span>
             </>
           )}
         </>
       )}
-      {selected.state === 'working' && ' · working out the size…'}
+      {selected.state === 'working' && ` · ${t('sizes.working')}`}
     </>
   )
 

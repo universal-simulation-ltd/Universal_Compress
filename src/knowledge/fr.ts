@@ -20,7 +20,7 @@ Les images, la vidéo et le son peuvent être réduits bien davantage en supprim
 
 ## Pourquoi c’est utile
 
-Un fichier plus petit s’envoie plus vite, passe sous les limites des pièces jointes, prend moins de place sur votre téléphone et se charge plus vite sur une page web. Le compromis revient toujours à la même question : jusqu’où êtes-vous prêt à céder pour y arriver ? Universal Compress pose cette question une seule fois, avec **Light** (léger), **Balanced** (équilibré) ou **Maximum**, et règle les détails pour chaque type de fichier.`,
+Un fichier plus petit s’envoie plus vite, passe sous les limites des pièces jointes, prend moins de place sur votre téléphone et se charge plus vite sur une page web. Le compromis revient toujours à la même question : jusqu’où êtes-vous prêt à céder pour y arriver ? Universal Compress pose cette question une seule fois, avec **Légère**, **Équilibrée** ou **Maximale**, et règle les détails pour chaque type de fichier.`,
   },
   {
     id: 'lossless-and-lossy',
@@ -46,9 +46,9 @@ Deux conséquences :
 
 ## Dans Universal Compress
 
-- Un PDF en **Light** est réorganisé sans perte. Le texte reste sélectionnable et consultable par recherche, et le gain est généralement modeste.
-- Un PDF en **Balanced** ou **Maximum** transforme chaque page en image. Le gain est souvent important, surtout pour les documents numérisés, mais le texte ne peut plus être sélectionné ni recherché.
-- Les images, la vidéo et l’audio sont réencodés dans des formats avec perte. Le niveau choisi fixe la quantité de détails échangée contre la taille, et les options de la section Fine-tune vous permettent de régler vous-même les valeurs exactes.`,
+- Un PDF en **Légère** est réorganisé sans perte. Le texte reste sélectionnable et consultable par recherche, et le gain est généralement modeste.
+- Un PDF en **Équilibrée** ou **Maximale** transforme chaque page en image. Le gain est souvent important, surtout pour les documents numérisés, mais le texte ne peut plus être sélectionné ni recherché.
+- Les images, la vidéo et l’audio sont réencodés dans des formats avec perte. Le niveau choisi fixe la quantité de détails échangée contre la taille, et les options de la section Peaufiner vous permettent de régler vous-même les valeurs exactes.`,
   },
   {
     id: 'why-some-files-barely-shrink',
@@ -76,7 +76,7 @@ Sont généralement déjà compressés :
 
 ## Obtenir un gain plus important
 
-Si une photo ou une vidéo rétrécit à peine en Light, essayez Balanced ou Maximum. Ces niveaux réduisent aussi les dimensions de l’image en pixels, et c’est souvent là que se trouve le vrai gain. Pour un PDF composé de pages numérisées, Balanced fait souvent une grande différence.`,
+Si une photo ou une vidéo rétrécit à peine en Légère, essayez Équilibrée ou Maximale. Ces niveaux réduisent aussi les dimensions de l’image en pixels, et c’est souvent là que se trouve le vrai gain. Pour un PDF composé de pages numérisées, Équilibrée fait souvent une grande différence.`,
   },
   {
     id: 'how-universal-compress-works',
@@ -85,24 +85,24 @@ Si une photo ou une vidéo rétrécit à peine en Light, essayez Balanced ou Max
     summary: 'Un seul réglage d’intensité, adapté à chaque type de fichier.',
     body: `Déposez n’importe quel mélange de fichiers et l’application les trie par type : PDF, vidéos, images et audio. Chaque type a son propre panneau d’options, mais tous partagent une même commande.
 
-## Light, Balanced, Maximum
+## Légère, Équilibrée, Maximale
 
 La commande d’intensité pose la même question pour chaque fichier : jusqu’où faut-il compresser ? Chaque type de fichier traduit ensuite votre réponse en ses propres réglages :
 
-- **PDF.** Light réorganise le fichier sans perte. Balanced transforme les pages en images à une résolution adaptée à l’impression. Maximum fait de même à une résolution adaptée à l’écran.
-- **Vidéo.** Light conserve la taille d’image d’origine. Balanced limite l’image à 1080p et réduit le débit. Maximum la limite à 720p avec le débit le plus bas.
-- **Images.** Light réencode en haute qualité et en taille réelle. Balanced limite le plus grand côté à 2560 pixels. Maximum le limite à 1600 pixels avec une qualité plus basse.
-- **Audio.** Light correspond à 192 kbit/s, Balanced à 128 kbit/s, et Maximum à 96 kbit/s en mono.
+- **PDF.** Légère réorganise le fichier sans perte. Équilibrée transforme les pages en images à une résolution adaptée à l’impression. Maximale fait de même à une résolution adaptée à l’écran.
+- **Vidéo.** Légère conserve la taille d’image d’origine. Équilibrée limite l’image à 1080p et réduit le débit. Maximale la limite à 720p avec le débit le plus bas.
+- **Images.** Légère réencode en haute qualité et en taille réelle. Équilibrée limite le plus grand côté à 2560 pixels. Maximale le limite à 1600 pixels avec une qualité plus basse.
+- **Audio.** Légère correspond à 192 kbit/s, Équilibrée à 128 kbit/s, et Maximale à 96 kbit/s en mono.
 
-Pour la vidéo, les images et l’audio, tout ce qu’un niveau choisit est affiché dans **Fine-tune**, où vous pouvez tout modifier.
+Pour la vidéo, les images et l’audio, tout ce qu’un niveau choisit est affiché dans **Peaufiner**, où vous pouvez tout modifier.
 
 ## Bon à savoir
 
 - **Formats de sortie.** La vidéo sort en MP4. L’audio sort en MP3 ou M4A. Les photos JPEG et WebP gardent leur format par défaut, et l’AVIF aussi lorsque le navigateur sait l’écrire. Les images PNG, BMP, GIF fixes et HEIC d’iPhone deviennent du WebP par défaut, car c’est généralement bien plus petit. Vous pouvez choisir JPEG ou WebP à la place.
-- **Les GIF animés restent animés.** Ils bénéficient d’un traitement à part, et en Maximum une image sur deux est supprimée tandis que l’animation garde sa durée.
+- **Les GIF animés restent animés.** Ils bénéficient d’un traitement à part, et en Maximale une image sur deux est supprimée tandis que l’animation garde sa durée.
 - **La vidéo demande un navigateur compatible.** La compression vidéo utilise l’encodeur vidéo intégré au navigateur, présent dans Chrome, Edge et Safari 16.4 ou plus récent. Les PDF, images et fichiers audio fonctionnent dans tout navigateur récent.
 - **Certains conteneurs vidéo ne sont pas pris en charge.** MP4, M4V et MOV fonctionnent. MKV, WebM, AVI, WMV et FLV doivent d’abord être convertis en MP4.
-- **Pas de fichier sous la main ?** **Try with an example photo**, sur le premier écran, charge une photo d’exemple fournie avec l’application, pour voir ce qu’elle fait avant d’utiliser vos propres fichiers. Comme tout le reste, elle ne quitte jamais votre appareil.
+- **Pas de fichier sous la main ?** **Essayer avec une photo d’exemple**, sur le premier écran, charge une photo d’exemple fournie avec l’application, pour voir ce qu’elle fait avant d’utiliser vos propres fichiers. Comme tout le reste, elle ne quitte jamais votre appareil.
 - **Enregistrement.** Téléchargez les fichiers un par un, ou tous ensemble dans un ZIP. Ce ZIP ne fait que regrouper les résultats ; il ne les compresse pas davantage.
 - **Recommencez librement.** Changez de niveau et compressez de nouveau toute la liste pour comparer les tailles.`,
   },

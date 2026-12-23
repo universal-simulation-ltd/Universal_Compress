@@ -1,0 +1,6 @@
+/* The app name is a brand name and reads the same in every language. This file
+   also tells iOS that the app speaks this language: without it the web view
+   reports English on a phone set to anything else. */
+"CFBundleDisplayName" = "Universal Compress";
+"NSCameraUsageDescription" = "O Universal Compress só usa a câmara se escolher tirar uma fotografia para comprimir. A compressão é feita no seu dispositivo e nada é enviado.";
+"NSPhotoLibraryAddUsageDescription" = "O Universal Compress guarda os ficheiros comprimidos na sua fototeca quando assim o escolher.";

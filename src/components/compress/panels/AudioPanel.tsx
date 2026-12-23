@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useCompressStore } from '../../../stores/compressStore'
-import { LEVELS, LEVEL_BLURB, type AudioFormat } from '../../../lib/types'
+import { levelOptions, type AudioFormat } from '../../../lib/types'
 import { Blurb, Collapsible, Field, Hint, LevelPicker, Panel, Segmented, Toggle } from '../PanelParts'
 import { useLevelSizes } from '../LevelSizes'
+import { useT } from '../../../i18n'
 
 const FORMATS: { value: AudioFormat; label: string }[] = [
   { value: 'mp3', label: 'MP3' },
@@ -17,6 +18,7 @@ const BITRATES: { value: number; label: string }[] = [
 ]
 
 export default function AudioPanel({ count }: { count: string }) {
+  const t = useT()
   const settings = useCompressStore((s) => s.audio)
   const running = useCompressStore((s) => s.running)
   const setLevel = useCompressStore((s) => s.setLevel)
@@ -24,8 +26,8 @@ export default function AudioPanel({ count }: { count: string }) {
 
   const advanced = [
     settings.format === 'mp3' ? 'MP3' : 'M4A',
-    `${settings.bitrateKbps} kbps`,
-    settings.mono ? 'mono' : 'stereo',
+    t('units.kbps', { n: settings.bitrateKbps }),
+    settings.mono ? t('audio.mono') : t('audio.stereo'),
   ].join(' · ')
 
   // Shut by default — see `Panel`. The estimate for the other two levels is
@@ -34,21 +36,21 @@ export default function AudioPanel({ count }: { count: string }) {
   const { sub, note, summary } = useLevelSizes('audio', open)
 
   return (
-    <Panel title="Audio" count={count} summary={summary} open={open} onToggle={() => setOpen((o) => !o)}>
-      <Field label="How hard to squeeze">
+    <Panel title={t('kinds.title_audio')} count={count} summary={summary} open={open} onToggle={() => setOpen((o) => !o)}>
+      <Field label={t('options.squeeze')}>
         <LevelPicker
-          options={LEVELS}
+          options={levelOptions(t)}
           value={settings.level}
           disabled={running}
           onChange={(next) => setLevel('audio', next)}
           sub={sub}
         />
-        <Blurb>{LEVEL_BLURB.audio[settings.level]}</Blurb>
+        <Blurb>{t(`levels.audio_${settings.level}`)}</Blurb>
         {note}
       </Field>
 
-      <Collapsible label="Fine-tune" summary={advanced}>
-        <Field label="Download as">
+      <Collapsible label={t('options.fine_tune')} summary={advanced}>
+        <Field label={t('options.download_as')}>
           <Segmented
             options={FORMATS}
             value={settings.format}
@@ -56,12 +58,11 @@ export default function AudioPanel({ count }: { count: string }) {
             onChange={(format) => update({ format })}
           />
           <Hint>
-            MP3 plays on everything ever made. M4A is the better codec at the same bitrate, and uses
-            the browser’s own encoder rather than a downloaded one.
+            {t('audio.format_hint')}
           </Hint>
         </Field>
 
-        <Field label="Bitrate">
+        <Field label={t('audio.bitrate')}>
           <Segmented
             options={BITRATES}
             value={settings.bitrateKbps}
@@ -69,14 +70,13 @@ export default function AudioPanel({ count }: { count: string }) {
             onChange={(bitrateKbps) => update({ bitrateKbps })}
           />
           <Hint>
-            kbps, constant. This is the whole size of the output: an hour at 128 kbps is about 58 MB,
-            whatever went in.
+            {t('audio.bitrate_hint')}
           </Hint>
         </Field>
 
         <Toggle
-          label="Mix down to mono"
-          hint="The bitrate above sets the size, not this. Mono sounds cleaner at a low bitrate, so it suits speech. Wrong for music"
+          label={t('audio.mix')}
+          hint={t('audio.mix_hint')}
           on={settings.mono}
           disabled={running}
           onChange={(mono) => update({ mono })}
@@ -84,9 +84,7 @@ export default function AudioPanel({ count }: { count: string }) {
       </Collapsible>
 
       <p className="text-[10.5px] leading-relaxed text-slate-400">
-        Everything here is re-encoded, so a file that is already an MP3 at this bitrate will not get
-        meaningfully smaller — and this app will hand you the original back rather than a slightly
-        worse copy of the same size.
+        {t('audio.footnote')}
       </p>
     </Panel>
   )

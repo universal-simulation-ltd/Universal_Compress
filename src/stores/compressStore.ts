@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { detectKind, type DetectedKind, type FileKind } from '../lib/kinds'
+import { detectKind, type DetectedKind, type FileKind, type Refusal } from '../lib/kinds'
 import { compressFile, type AllSettings } from '../lib/compress'
 import { probeDimensions, probeGifFrames } from '../lib/compress/image'
 import { probeVideo } from '../lib/compress/video'
@@ -30,15 +30,18 @@ export interface Item {
   id: string
   file: File
   kind: DetectedKind
-  /** Only for `kind: 'unsupported'` — the sentence explaining why. */
-  reason?: string
+  /** Only for `kind: 'unsupported'` — which sentence explains why. */
+  reason?: Refusal
   status: ItemStatus
   progress: number
-  /** "1920 × 1080", "12 pages", "3:42" — filled in asynchronously after the drop. */
-  detail?: string
-  /** The same header read, as numbers, for the size estimate. See `fillDetail`. */
+  /**
+   * What the header said, as numbers, filled in asynchronously after the drop.
+   * The row's "1920 × 1080", "12 pages" or "3:42" (`itemDetail`) and the size
+   * estimate both read it. See `fillDetail`.
+   */
   meta?: ProbeMeta
   result?: { blob: Blob; name: string }
+  /** The message as it was thrown, in English; `errorText` translates it on the row. */
   error?: string
   /**
    * Set when compressing made the file BIGGER and the original was kept
@@ -284,11 +287,10 @@ function patch(set: Setter, id: string, changes: Partial<Item>) {
 /**
  * Read what the header says, once, in the background.
  *
- * This fills TWO things from one read, which is why the probes return numbers
- * rather than the strings they used to: `detail` is the sentence on the file
- * row, and `meta` is the same fact in the shape the size estimate needs. A
- * second pass to re-read a duration the row already displayed would be a decode
- * per file for a number we had and threw away.
+ * One read serves TWO things, which is why the probes return numbers: the
+ * sentence on the file row (`itemDetail`) and the size estimate. A second pass
+ * to re-read a duration the row already displayed would be a decode per file
+ * for a number we had and threw away.
  */
 async function fillDetail(item: Item, set: Setter) {
   switch (item.kind) {
@@ -300,9 +302,6 @@ async function fillDetail(item: Item, set: Setter) {
       // headers rather than a decode. See `probeGifFrames`.
       const frames = await probeGifFrames(item.file)
       return patch(set, item.id, {
-        detail: frames
-          ? `${size.width} × ${size.height} · ${frames} frames`
-          : `${size.width} × ${size.height}`,
         meta: { kind: 'image', width: size.width, height: size.height, ...(frames ? { frames } : {}) },
       })
     }
@@ -313,7 +312,6 @@ async function fillDetail(item: Item, set: Setter) {
       const pages = await probePageCount(item.file)
       if (pages === null) return
       return patch(set, item.id, {
-        detail: pages === 1 ? '1 page' : `${pages} pages`,
         meta: { kind: 'pdf', pages },
       })
     }
@@ -321,7 +319,6 @@ async function fillDetail(item: Item, set: Setter) {
       const probe = await probeVideo(item.file)
       if (!probe) return
       return patch(set, item.id, {
-        detail: `${probe.width} × ${probe.height} · ${clock(probe.duration)}`,
         meta: { kind: 'video', probe },
       })
     }
@@ -329,19 +326,12 @@ async function fillDetail(item: Item, set: Setter) {
       const seconds = await probeDuration(item.file)
       if (seconds === null) return
       return patch(set, item.id, {
-        detail: clock(seconds),
         meta: { kind: 'audio', seconds },
       })
     }
     default:
       return
   }
-}
-
-/** Seconds as "3:42". */
-function clock(seconds: number): string {
-  const total = Math.round(seconds)
-  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
 }
 
 // ── Derived views ────────────────────────────────────────────────────────────

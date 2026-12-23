@@ -51,12 +51,12 @@ const DEFLATE: Source = {
   year: 1996,
   href: 'https://www.rfc-editor.org/rfc/rfc1951.html',
   pdf: 'papers/rfc-1951-deflate.pdf',
-  licence: 'IETF Trust — RFC, freely redistributable unmodified',
+  licence: 'IETF Trust: RFC, freely redistributable unmodified',
 }
 
 const WEBCODECS: Source = {
   kind: 'standard',
-  title: 'WebCodecs — the browser\'s built-in video and audio encoders',
+  title: 'WebCodecs: the browser\'s built-in video and audio encoders',
   publisher: 'W3C',
   year: 2026,
   href: 'https://www.w3.org/TR/webcodecs/',
@@ -100,14 +100,14 @@ export const SOURCES: Record<string, Source[]> = {
     { ...DEFLATE, title: 'DEFLATE Compressed Data Format Specification version 1.3 (RFC 1951), §3.2.4: non-compressed blocks' },
     {
       kind: 'standard',
-      title: 'APPNOTE.TXT — .ZIP File Format Specification, version 6.3.10',
+      title: 'APPNOTE.TXT: .ZIP File Format Specification, version 6.3.10',
       publisher: 'PKWARE',
       year: 2022,
       href: 'https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT',
     },
     {
       kind: 'standard',
-      title: 'ECMA-376: Office Open XML File Formats (Part 2: Open Packaging Conventions — a Word, Excel or PowerPoint file is a ZIP)',
+      title: 'ECMA-376: Office Open XML File Formats (Part 2: Open Packaging Conventions; a Word, Excel or PowerPoint file is a ZIP)',
       publisher: 'Ecma International',
       href: 'https://ecma-international.org/publications-and-standards/standards/ecma-376/',
     },
@@ -115,7 +115,7 @@ export const SOURCES: Record<string, Source[]> = {
   'how-universal-compress-works': [
     {
       kind: 'standard',
-      title: 'ISO 32000-1:2008 — PDF 1.7, §7.5.7: object streams (Adobe\'s free copy)',
+      title: 'ISO 32000-1:2008, PDF 1.7, §7.5.7: object streams (Adobe\'s free copy)',
       publisher: 'Adobe Systems / ISO',
       year: 2008,
       href: 'https://web.archive.org/web/20260827044602/https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf',
@@ -131,7 +131,7 @@ export const SOURCES: Record<string, Source[]> = {
     WEBCODECS,
     {
       kind: 'paper',
-      title: 'Color Image Quantization for Frame Buffer Display (median cut — how an animated GIF\'s palette is chosen)',
+      title: 'Color Image Quantization for Frame Buffer Display (median cut: how an animated GIF\'s palette is chosen)',
       authors: 'Paul Heckbert',
       publisher: 'ACM SIGGRAPH',
       year: 1982,

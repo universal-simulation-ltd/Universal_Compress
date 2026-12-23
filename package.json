@@ -5,7 +5,7 @@
   "type": "module",
   "license": "AGPL-3.0-or-later",
   "author": "Universal Simulation Ltd",
-  "description": "Universal Compress — drop any file, make it smaller. PDFs, video, images and audio compressed entirely in your browser, nothing uploaded.",
+  "description": "Universal Compress: drop any file, make it smaller. PDFs, video, images and audio compressed entirely in your browser, nothing uploaded.",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
@@ -29,7 +29,7 @@
     "@capacitor/ios": "^8.5.2",
     "@capacitor/share": "^8.0.2",
     "@unisim/media": "^0.8.0",
-    "@unisim/sdk": "^0.318.0",
+    "@unisim/sdk": "^0.319.0",
     "heic-to": "^1.5.2",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^4.10.38",

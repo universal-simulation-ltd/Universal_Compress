@@ -2,6 +2,7 @@ import { ValueChip, buttonClass } from '@unisim/sdk'
 import { formatBytes, savingPercent } from '../../lib/layout'
 import { kindLabel } from '../../lib/kinds'
 import { useCompressStore, kindsPresent, totals } from '../../stores/compressStore'
+import { useT } from '../../i18n'
 import PdfPanel from './panels/PdfPanel'
 import VideoPanel from './panels/VideoPanel'
 import ImagePanel from './panels/ImagePanel'
@@ -16,6 +17,7 @@ import AudioPanel from './panels/AudioPanel'
  * is on screen that has nothing to act on.
  */
 export default function OptionsColumn() {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const kinds = kindsPresent(items)
 
@@ -26,7 +28,7 @@ export default function OptionsColumn() {
   return (
     <div className="flex flex-col gap-4">
       {kinds.map((kind) => {
-        const count = kindLabel(kind, items.filter((i) => i.kind === kind).length)
+        const count = kindLabel(t, kind, items.filter((i) => i.kind === kind).length)
         switch (kind) {
           case 'video':
             return <VideoPanel key={kind} count={count} />
@@ -56,34 +58,36 @@ export default function OptionsColumn() {
  * "what WOULD it have taken?".
  */
 function NothingUsableCard() {
+  const t = useT()
   return (
     // An empty state: nothing in frame (BRANDING.md → Boxes, D · empty), all
     // four corners muted and no outline.
     <div className="u-box u-box--frame u-box--empty rounded-lg p-0 text-left">
       <div className="px-4 pt-4">
-        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">Nothing here can be compressed</span>
+        <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">{t('options.nothing_title')}</span>
       </div>
       <div className="flex flex-col gap-3 px-4 pb-4 pt-2">
         <p className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
-          Every file in the list is one this app can’t open — the reason is on each row. Drop
-          something below and its settings will appear here.
+          {t('options.nothing_body')}
         </p>
-        <ul className="flex flex-col gap-2">
+        {/* One label column for all four, as wide as the longest label needs:
+            "RESİMLER" is wider than "IMAGES". */}
+        <ul className="grid grid-cols-[auto_1fr] gap-x-2.5 gap-y-2">
           <Capability
             label="PDF"
-            body="Tidied up with nothing lost, or each page turned into a picture. Big wins on scans."
+            body={t('options.takes_pdf')}
           />
           <Capability
-            label="Video"
-            body="MP4, M4V and MOV re-encoded to H.264 by the browser’s own hardware encoder."
+            label={t('kinds.title_video')}
+            body={t('options.takes_video')}
           />
           <Capability
-            label="Images"
-            body="JPEG, PNG, WebP, AVIF, HEIC, GIF and BMP — re-encoded and optionally resized. Animated GIFs stay animated."
+            label={t('kinds.title_images')}
+            body={t('options.takes_images')}
           />
           <Capability
-            label="Audio"
-            body="MP3, WAV, M4A, FLAC, OGG and AIFF re-encoded to MP3 or M4A."
+            label={t('kinds.title_audio')}
+            body={t('options.takes_audio')}
           />
         </ul>
       </div>
@@ -93,8 +97,8 @@ function NothingUsableCard() {
 
 function Capability({ label, body }: { label: string; body: string }) {
   return (
-    <li className="flex gap-2.5">
-      <span className="mt-0.5 flex h-5 w-11 shrink-0 items-center justify-center rounded bg-slate-100 text-[9.5px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-300">
+    <li className="col-span-2 grid grid-cols-subgrid items-start">
+      <span className="mt-0.5 flex h-5 min-w-11 items-center justify-center rounded bg-slate-100 px-0.5 text-[9.5px] font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-800 dark:text-slate-300">
         {label}
       </span>
       <span className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">{body}</span>
@@ -125,32 +129,31 @@ function Capability({ label, body }: { label: string; body: string }) {
  * opened by default again, this has to move back up.**
  */
 export function ActionCard() {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const running = useCompressStore((s) => s.running)
   const compressAll = useCompressStore((s) => s.compressAll)
   const requeueAll = useCompressStore((s) => s.requeueAll)
   const downloadAll = useCompressStore((s) => s.downloadAll)
 
-  const t = totals(items)
-  if (t.eligible === 0) return null
+  const sums = totals(items)
+  if (sums.eligible === 0) return null
 
-  // ⚠️ `t.done === t.eligible`, NOT `t.pending === 0`. `pending` counts what is
+  // ⚠️ `sums.done === sums.eligible`, NOT `sums.pending === 0`. `pending` counts what is
   // QUEUED — the file currently being compressed is in neither count — so
   // halfway through a two-file run `pending === 0 && done > 0` is true, and a
   // card keyed on it announced "Ready to download" over a run still going.
-  const allDone = t.done === t.eligible && t.done > 0
-  const saved = savingPercent(t.bytesInDone, t.bytesOutDone)
+  const allDone = sums.done === sums.eligible && sums.done > 0
+  const saved = savingPercent(sums.bytesInDone, sums.bytesOutDone)
 
   const compressLabel = running
-    ? 'Compressing…'
+    ? t('drop.compressing')
     : allDone
-      ? 'Compress again'
-      : t.pending === 1
-        ? 'Compress 1 file'
-        : `Compress ${t.pending} files`
+      ? t('action.again')
+      : t.plural('action.compress', sums.pending)
 
   const downloadLabel =
-    t.done === 1 ? 'Download the compressed file' : `Download all ${t.done} files as a ZIP`
+    sums.done === 1 ? t('action.download') : t('action.download_zip', { count: t.num(sums.done) })
 
   // The suite's key buttons (SDK 0.216, BRANDING.md → Buttons).
   const primary = `${buttonClass('primary')} w-full`
@@ -159,29 +162,29 @@ export function ActionCard() {
   return (
     <div
       className={`rounded-xl border ${
-        t.done > 0 ? 'border-orange-200 bg-orange-50/60 dark:border-orange-900/70 dark:bg-orange-950/30' : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
+        sums.done > 0 ? 'border-orange-200 bg-orange-50/60 dark:border-orange-900/70 dark:bg-orange-950/30' : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'
       }`}
     >
       <div
         className={`flex items-center gap-2.5 border-b px-4 py-3 ${
-          t.done > 0 ? 'border-orange-200/70 dark:border-orange-900/60' : 'border-slate-200 dark:border-slate-800'
+          sums.done > 0 ? 'border-orange-200/70 dark:border-orange-900/60' : 'border-slate-200 dark:border-slate-800'
         }`}
       >
         <span className="text-[12.5px] font-bold text-slate-900 dark:text-slate-100">
-          {t.done === 0
-            ? 'Ready to compress'
+          {sums.done === 0
+            ? t('action.ready')
             : allDone
-              ? 'Ready to download'
-              : `${t.done} ready so far`}
+              ? t('action.ready_download')
+              : t.plural('action.so_far', sums.done)}
         </span>
         <span className="ml-auto font-mono text-[11px] tabular-nums text-slate-400">
           {/* The before/after pair used to live here, in 11px grey, and the
               number people actually came for — what the file is NOW — was the
               smaller half of it. It has its own block below; this is back to
               being a count. */}
-          {t.done > 0
-            ? `${t.done} file${t.done === 1 ? '' : 's'}`
-            : formatBytes(t.bytesIn)}
+          {sums.done > 0
+            ? t.plural('list.files', sums.done)
+            : formatBytes(t, sums.bytesIn)}
         </span>
       </div>
 
@@ -195,35 +198,33 @@ export function ActionCard() {
             (owner ask, 2026-08-29). The new size leads; what it WAS and what
             that saved are the supporting line under it, because they only mean
             anything relative to it. */}
-        {t.done > 0 && (
+        {sums.done > 0 && (
           // The result: a record carrying a value, so the suite's Key box
           // (BRANDING.md → Boxes, C), its tab saying what the figure is. The
           // tab stays neutral; the saving's own chip carries the green.
           <div className="u-box u-box--key mt-2 bg-white/70 px-3 pb-2.5 pt-5 dark:bg-slate-900/70">
-            <span className="u-box__key">{allDone ? 'New size' : 'So far'}</span>
+            <span className="u-box__key">{allDone ? t('action.key_new') : t('action.key_so_far')}</span>
             <div className="flex items-center justify-between gap-2">
               <span className="text-[26px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">
-                {formatBytes(t.bytesOutDone)}
+                {formatBytes(t, sums.bytesOutDone)}
               </span>
               {saved >= 1 && (
                 <ValueChip size="sm" tone="good">
-                  −{saved}%
+                  −{t.pct(saved)}
                 </ValueChip>
               )}
             </div>
             <div className="mt-1.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-              {saved >= 1 ? (
-                <>
-                  was <span className="tabular-nums line-through decoration-slate-400">{formatBytes(t.bytesInDone)}</span>
-                </>
-              ) : (
-                'unchanged — these were already about as small as they go'
-              )}
+              {saved >= 1
+                ? t.rich('action.was', {
+                    size: <span className="tabular-nums line-through decoration-slate-400">{formatBytes(t, sums.bytesInDone)}</span>,
+                  })
+                : t('action.unchanged')}
             </div>
           </div>
         )}
 
-        {t.done > 0 ? (
+        {sums.done > 0 ? (
           <>
             <button type="button" disabled={running} onClick={() => void downloadAll()} className={primary}>
               {downloadLabel}
@@ -240,7 +241,7 @@ export function ActionCard() {
         ) : (
           <button
             type="button"
-            disabled={running || t.pending === 0}
+            disabled={running || sums.pending === 0}
             onClick={() => void compressAll()}
             className={primary}
           >
@@ -251,7 +252,7 @@ export function ActionCard() {
         {/* The saving used to be stated here as well; it is in the block
             above now, next to the number it is a saving ON. */}
         <p className="text-center text-[10.5px] text-slate-500 dark:text-slate-400">
-          Compressed files go straight to your downloads. Nothing is uploaded.
+          {t('action.straight')}
         </p>
       </div>
     </div>

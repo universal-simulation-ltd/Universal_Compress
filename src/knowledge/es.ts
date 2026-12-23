@@ -20,7 +20,7 @@ Las imágenes, el vídeo y el sonido pueden reducirse mucho más si además se d
 
 ## Por qué importa
 
-Un archivo más pequeño se envía antes, cabe en los límites de los adjuntos de correo, ocupa menos espacio en el teléfono y se carga más rápido en una página web. El equilibrio siempre se reduce a la misma pregunta: ¿cuánto está dispuesto a ceder para conseguirlo? Universal Compress hace esa pregunta una sola vez, con **Light** (ligero), **Balanced** (equilibrado) o **Maximum** (máximo), y resuelve los detalles para cada tipo de archivo.`,
+Un archivo más pequeño se envía antes, cabe en los límites de los adjuntos de correo, ocupa menos espacio en el teléfono y se carga más rápido en una página web. El equilibrio siempre se reduce a la misma pregunta: ¿cuánto está dispuesto a ceder para conseguirlo? Universal Compress hace esa pregunta una sola vez, con **Ligera**, **Equilibrada** o **Máxima**, y resuelve los detalles para cada tipo de archivo.`,
   },
   {
     id: 'lossless-and-lossy',
@@ -46,9 +46,9 @@ De ello se derivan dos cosas:
 
 ## En Universal Compress
 
-- Un PDF en **Light** se reempaqueta sin pérdida. El texto sigue siendo seleccionable y se puede buscar, y el ahorro suele ser modesto.
-- Un PDF en **Balanced** o **Maximum** convierte cada página en una imagen. El ahorro suele ser grande, sobre todo en documentos escaneados, pero el texto ya no se puede seleccionar ni buscar.
-- Las imágenes, el vídeo y el audio se vuelven a codificar en formatos con pérdida. El nivel elegido fija cuánto detalle se cambia por tamaño, y las opciones de Fine-tune le permiten fijar los valores exactos usted mismo.`,
+- Un PDF en **Ligera** se reempaqueta sin pérdida. El texto sigue siendo seleccionable y se puede buscar, y el ahorro suele ser modesto.
+- Un PDF en **Equilibrada** o **Máxima** convierte cada página en una imagen. El ahorro suele ser grande, sobre todo en documentos escaneados, pero el texto ya no se puede seleccionar ni buscar.
+- Las imágenes, el vídeo y el audio se vuelven a codificar en formatos con pérdida. El nivel elegido fija cuánto detalle se cambia por tamaño, y las opciones de Afinar le permiten fijar los valores exactos usted mismo.`,
   },
   {
     id: 'why-some-files-barely-shrink',
@@ -76,7 +76,7 @@ Suelen estar ya comprimidos:
 
 ## Conseguir un ahorro mayor
 
-Si una foto o un vídeo apenas se reduce en Light, pruebe Balanced o Maximum. Estos niveles también reducen el tamaño de la imagen en píxeles, que es donde suele estar el ahorro real. En un PDF de páginas escaneadas, Balanced suele marcar una gran diferencia.`,
+Si una foto o un vídeo apenas se reduce en Ligera, pruebe Equilibrada o Máxima. Estos niveles también reducen el tamaño de la imagen en píxeles, que es donde suele estar el ahorro real. En un PDF de páginas escaneadas, Equilibrada suele marcar una gran diferencia.`,
   },
   {
     id: 'how-universal-compress-works',
@@ -85,24 +85,24 @@ Si una foto o un vídeo apenas se reduce en Light, pruebe Balanced o Maximum. Es
     summary: 'Un solo ajuste de intensidad, adaptado a cada tipo de archivo.',
     body: `Suelte cualquier mezcla de archivos y la aplicación los ordena por tipo: PDF, vídeos, imágenes y audio. Cada tipo tiene su propio panel de opciones, pero todos comparten un mismo control.
 
-## Light, Balanced, Maximum
+## Ligera, Equilibrada, Máxima
 
 El control de intensidad hace la misma pregunta para cada archivo: ¿cuánto hay que comprimir? Luego cada tipo de archivo convierte su respuesta en sus propios ajustes:
 
-- **PDF.** Light reempaqueta el archivo sin pérdida. Balanced convierte las páginas en imágenes con resolución de impresión. Maximum hace lo mismo con resolución de pantalla.
-- **Vídeo.** Light mantiene el tamaño de imagen original. Balanced limita la imagen a 1080p y reduce la tasa de bits. Maximum la limita a 720p con la tasa de bits más baja.
-- **Imágenes.** Light vuelve a codificar con calidad alta y a tamaño completo. Balanced limita el lado más largo a 2560 píxeles. Maximum lo limita a 1600 píxeles con menor calidad.
-- **Audio.** Light es 192 kbps, Balanced 128 kbps y Maximum 96 kbps mezclado en mono.
+- **PDF.** Ligera reempaqueta el archivo sin pérdida. Equilibrada convierte las páginas en imágenes con resolución de impresión. Máxima hace lo mismo con resolución de pantalla.
+- **Vídeo.** Ligera mantiene el tamaño de imagen original. Equilibrada limita la imagen a 1080p y reduce la tasa de bits. Máxima la limita a 720p con la tasa de bits más baja.
+- **Imágenes.** Ligera vuelve a codificar con calidad alta y a tamaño completo. Equilibrada limita el lado más largo a 2560 píxeles. Máxima lo limita a 1600 píxeles con menor calidad.
+- **Audio.** Ligera es 192 kbps, Equilibrada 128 kbps y Máxima 96 kbps mezclado en mono.
 
-En vídeo, imágenes y audio, todo lo que elige un nivel se muestra en **Fine-tune**, donde puede cambiar cualquier valor.
+En vídeo, imágenes y audio, todo lo que elige un nivel se muestra en **Afinar**, donde puede cambiar cualquier valor.
 
 ## Conviene saber
 
 - **Formatos de salida.** El vídeo sale en MP4. El audio sale en MP3 o M4A. Las fotos JPEG y WebP mantienen su formato por defecto, y AVIF también cuando el navegador puede escribirlo. Las imágenes PNG, BMP, GIF estáticos y HEIC de iPhone pasan a WebP por defecto, porque suele ser mucho más pequeño. Puede elegir JPEG o WebP en su lugar.
-- **Los GIF animados siguen animados.** Reciben un tratamiento propio, y en Maximum se elimina uno de cada dos fotogramas manteniendo la duración de la animación.
+- **Los GIF animados siguen animados.** Reciben un tratamiento propio, y en Máxima se elimina uno de cada dos fotogramas manteniendo la duración de la animación.
 - **El vídeo necesita un navegador compatible.** La compresión de vídeo usa el codificador de vídeo integrado en el navegador, presente en Chrome, Edge y Safari 16.4 o posterior. Los PDF, las imágenes y el audio funcionan en cualquier navegador actual.
 - **Algunos contenedores de vídeo no son compatibles.** MP4, M4V y MOV funcionan. MKV, WebM, AVI, WMV y FLV deben convertirse primero a MP4.
-- **¿No tiene un archivo a mano?** **Try with an example photo**, en la primera pantalla, carga una foto de ejemplo incluida en la aplicación, para que vea lo que hace antes de usar sus propios archivos. Como todo lo demás, nunca sale de su dispositivo.
+- **¿No tiene un archivo a mano?** **Probar con una foto de ejemplo**, en la primera pantalla, carga una foto de ejemplo incluida en la aplicación, para que vea lo que hace antes de usar sus propios archivos. Como todo lo demás, nunca sale de su dispositivo.
 - **Guardar.** Descargue los archivos de uno en uno, o todos a la vez en un ZIP. Ese ZIP solo agrupa los resultados; no los comprime más.
 - **Pruebe de nuevo cuando quiera.** Cambie el nivel y vuelva a comprimir toda la lista para comparar tamaños.`,
   },

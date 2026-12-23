@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { useCompressStore } from '../../../stores/compressStore'
-import { LEVELS, LEVEL_BLURB } from '../../../lib/types'
+import { levelOptions } from '../../../lib/types'
 import { Blurb, Field, LevelPicker, Panel } from '../PanelParts'
 import { useLevelSizes } from '../LevelSizes'
+import { useT } from '../../../i18n'
 
 export default function PdfPanel({ count }: { count: string }) {
+  const t = useT()
   const level = useCompressStore((s) => s.pdf.level)
   const running = useCompressStore((s) => s.running)
   const setLevel = useCompressStore((s) => s.setLevel)
@@ -16,15 +18,15 @@ export default function PdfPanel({ count }: { count: string }) {
 
   return (
     <Panel title="PDF" count={count} summary={summary} open={open} onToggle={() => setOpen((o) => !o)}>
-      <Field label="How hard to squeeze">
+      <Field label={t('options.squeeze')}>
         <LevelPicker
-          options={LEVELS}
+          options={levelOptions(t)}
           value={level}
           disabled={running}
           onChange={(next) => setLevel('pdf', next)}
           sub={sub}
         />
-        <Blurb>{LEVEL_BLURB.pdf[level]}</Blurb>
+        <Blurb>{t(`levels.pdf_${level}`)}</Blurb>
         {note}
       </Field>
 
@@ -36,9 +38,7 @@ export default function PdfPanel({ count }: { count: string }) {
           presets exist to spare people. */}
       {level !== 'light' && (
         <p className="rounded-lg bg-amber-50 px-2.5 py-2 text-[11.5px] leading-relaxed text-amber-800 dark:bg-amber-950/40 dark:text-amber-200 dark:ring-1 dark:ring-amber-900/60">
-          Text stops being selectable at this setting — each page becomes a
-          picture of itself. Choose <strong>Light</strong> if the document needs
-          to stay searchable.
+          {t.rich('pdf.text_lost', { light: <strong>{t('levels.light')}</strong> })}
         </p>
       )}
     </Panel>

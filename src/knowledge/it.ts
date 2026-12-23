@@ -20,7 +20,7 @@ Immagini, video e suoni si possono ridurre molto di più eliminando anche dettag
 
 ## Perché è utile
 
-Un file più piccolo si invia prima, rientra nei limiti degli allegati email, occupa meno spazio sul telefono e si carica più in fretta in una pagina web. Il compromesso si riduce sempre alla stessa domanda: quanto sei disposto a cedere per arrivarci? Universal Compress fa questa domanda una volta sola, con **Light** (leggera), **Balanced** (bilanciata) o **Maximum** (massima), e sistema i dettagli per ogni tipo di file.`,
+Un file più piccolo si invia prima, rientra nei limiti degli allegati email, occupa meno spazio sul telefono e si carica più in fretta in una pagina web. Il compromesso si riduce sempre alla stessa domanda: quanto sei disposto a cedere per arrivarci? Universal Compress fa questa domanda una volta sola, con **Leggera**, **Bilanciata** o **Massima**, e sistema i dettagli per ogni tipo di file.`,
   },
   {
     id: 'lossless-and-lossy',
@@ -46,9 +46,9 @@ Ne derivano due cose:
 
 ## In Universal Compress
 
-- Un PDF con **Light** viene riorganizzato senza perdita. Il testo resta selezionabile e ricercabile, e il risparmio di solito è modesto.
-- Un PDF con **Balanced** o **Maximum** trasforma ogni pagina in un’immagine. Il risparmio è spesso grande, soprattutto per le scansioni, ma il testo non si può più selezionare né cercare.
-- Immagini, video e audio vengono ricodificati in formati con perdita. Il livello che scegli stabilisce quanto dettaglio scambiare con la dimensione, e le opzioni in Fine-tune ti permettono di impostare i valori esatti.`,
+- Un PDF con **Leggera** viene riorganizzato senza perdita. Il testo resta selezionabile e ricercabile, e il risparmio di solito è modesto.
+- Un PDF con **Bilanciata** o **Massima** trasforma ogni pagina in un’immagine. Il risparmio è spesso grande, soprattutto per le scansioni, ma il testo non si può più selezionare né cercare.
+- Immagini, video e audio vengono ricodificati in formati con perdita. Il livello che scegli stabilisce quanto dettaglio scambiare con la dimensione, e le opzioni in Perfeziona ti permettono di impostare i valori esatti.`,
   },
   {
     id: 'why-some-files-barely-shrink',
@@ -76,7 +76,7 @@ Di solito sono già compressi:
 
 ## Ottenere un risparmio maggiore
 
-Se una foto o un video si riduce appena con Light, prova Balanced o Maximum. Questi livelli riducono anche le dimensioni in pixel dell’immagine, ed è lì che di solito si trova il vero risparmio. Per un PDF fatto di pagine scansionate, Balanced spesso fa una grande differenza.`,
+Se una foto o un video si riduce appena con Leggera, prova Bilanciata o Massima. Questi livelli riducono anche le dimensioni in pixel dell’immagine, ed è lì che di solito si trova il vero risparmio. Per un PDF fatto di pagine scansionate, Bilanciata spesso fa una grande differenza.`,
   },
   {
     id: 'how-universal-compress-works',
@@ -85,24 +85,24 @@ Se una foto o un video si riduce appena con Light, prova Balanced o Maximum. Que
     summary: 'Un’unica impostazione di intensità, adattata a ogni tipo di file.',
     body: `Trascina qualsiasi combinazione di file e l’app li ordina per tipo: PDF, video, immagini e audio. Ogni tipo ha il proprio pannello di opzioni, ma tutti condividono un unico comando.
 
-## Light, Balanced, Maximum
+## Leggera, Bilanciata, Massima
 
 Il comando di intensità fa la stessa domanda per ogni file: quanto bisogna comprimere? Ogni tipo di file traduce poi la tua risposta nelle proprie impostazioni:
 
-- **PDF.** Light riorganizza il file senza perdita. Balanced trasforma le pagine in immagini a risoluzione di stampa. Maximum fa lo stesso a risoluzione da schermo.
-- **Video.** Light mantiene le dimensioni originali del fotogramma. Balanced limita l’immagine a 1080p e abbassa il bitrate. Maximum la limita a 720p con il bitrate più basso.
-- **Immagini.** Light ricodifica ad alta qualità e a dimensione piena. Balanced limita il lato più lungo a 2560 pixel. Maximum lo limita a 1600 pixel con qualità più bassa.
-- **Audio.** Light è 192 kbps, Balanced 128 kbps e Maximum 96 kbps mixato in mono.
+- **PDF.** Leggera riorganizza il file senza perdita. Bilanciata trasforma le pagine in immagini a risoluzione di stampa. Massima fa lo stesso a risoluzione da schermo.
+- **Video.** Leggera mantiene le dimensioni originali del fotogramma. Bilanciata limita l’immagine a 1080p e abbassa il bitrate. Massima la limita a 720p con il bitrate più basso.
+- **Immagini.** Leggera ricodifica ad alta qualità e a dimensione piena. Bilanciata limita il lato più lungo a 2560 pixel. Massima lo limita a 1600 pixel con qualità più bassa.
+- **Audio.** Leggera è 192 kbps, Bilanciata 128 kbps e Massima 96 kbps mixato in mono.
 
-Per video, immagini e audio, tutto ciò che un livello sceglie è visibile in **Fine-tune**, dove puoi modificare qualsiasi valore.
+Per video, immagini e audio, tutto ciò che un livello sceglie è visibile in **Perfeziona**, dove puoi modificare qualsiasi valore.
 
 ## Buono a sapersi
 
 - **Formati di uscita.** Il video esce in MP4. L’audio esce in MP3 o M4A. Le foto JPEG e WebP mantengono il loro formato per impostazione predefinita, e anche AVIF quando il browser è in grado di scriverlo. Le immagini PNG, BMP, GIF statiche e HEIC dell’iPhone diventano WebP per impostazione predefinita, perché di solito è molto più piccolo. Puoi scegliere JPEG o WebP.
-- **Le GIF animate restano animate.** Hanno un trattamento dedicato, e con Maximum viene eliminato un fotogramma su due mantenendo la durata dell’animazione.
+- **Le GIF animate restano animate.** Hanno un trattamento dedicato, e con Massima viene eliminato un fotogramma su due mantenendo la durata dell’animazione.
 - **Il video richiede un browser adatto.** La compressione video usa il codificatore video integrato nel browser, presente in Chrome, Edge e Safari 16.4 o successivi. PDF, immagini e audio funzionano in qualsiasi browser recente.
 - **Alcuni contenitori video non sono supportati.** MP4, M4V e MOV funzionano. MKV, WebM, AVI, WMV e FLV vanno prima convertiti in MP4.
-- **Nessun file a portata di mano?** **Try with an example photo**, nella prima schermata, carica una foto di esempio inclusa nell’app, così puoi vedere cosa fa prima di usare i tuoi file. Come tutto il resto, non lascia mai il tuo dispositivo.
+- **Nessun file a portata di mano?** **Prova con una foto di esempio**, nella prima schermata, carica una foto di esempio inclusa nell’app, così puoi vedere cosa fa prima di usare i tuoi file. Come tutto il resto, non lascia mai il tuo dispositivo.
 - **Salvataggio.** Scarica i file uno alla volta, oppure tutti insieme in uno ZIP. Quello ZIP si limita a raccogliere i risultati; non li comprime ulteriormente.
 - **Riprova quando vuoi.** Cambia livello e comprimi di nuovo tutto l’elenco per confrontare le dimensioni.`,
   },

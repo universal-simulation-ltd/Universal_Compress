@@ -10,8 +10,10 @@ import { useSystemBarsStyle } from './lib/systemBars'
 import { KNOWLEDGE_BASE } from './knowledge'
 import { PHONE } from './native/shell'
 import { CompressPhoneBar, CompressPhoneLayers } from './native/PhoneApp'
+import { useT } from './i18n'
 
 export default function App() {
+  const t = useT()
   // The RESOLVED theme ('system' already turned into light or dark) — the SDK
   // components below are inline-styled and cannot read the `.dark` class.
   const theme = useThemeStore((s) => s.effective)
@@ -36,7 +38,7 @@ export default function App() {
       {PHONE ? <CompressPhoneBar /> : <UniversalAppsNavBar
         // Signed in, the bar says whose it is: "Bradley’s Compressor" ("James’ Compressor",
         // "My Compressor" with no name), and Tune this app gets the account area (James, 2026-11-10 rollout).
-        personalTitle={(name) => (name ? `${/s$/i.test(name.trim()) ? `${name}’` : `${name}’s`} Compressor` : 'My Compressor')}
+        personalTitle={(name) => (name ? t(/s$/i.test(name.trim()) ? 'app.personal_title_s' : 'app.personal_title', { name }) : t('app.personal_title_mine'))}
         // The account box is Tune this app ▸ Your Universal ID (Call me, App name — "Your …" or the
         // product's own name — email, the hub, Sign out), as BlackBook and PDF; no greeting in the bar
         // (James, 2026-10-30: "make this style the global rule"). Under `noAccounts` (main.tsx) nothing
@@ -47,7 +49,7 @@ export default function App() {
         productLogo={<ProductLogo />}
         productHomeHref={import.meta.env.BASE_URL}
         actions={<AppMenu />}
-        actionsLabel="Compress"
+        actionsLabel={t('menu.label')}
         // App preferences' Colour scheme row (Follow global / Light / Dark /
         // System) is bound to this store. With the menu's Appearance rows gone,
         // that row is where this app's own light/dark override is chosen.
@@ -85,22 +87,25 @@ export default function App() {
       {!PHONE && <footer className="border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] dark:border-slate-800 dark:bg-slate-900">
         <div className={`${CONTAINER} flex flex-row items-center gap-3 py-4 text-xs text-slate-500 sm:gap-4 dark:text-slate-400`}>
           <span>
-            100% free — every feature, no paywalls. Open source, hosted by{' '}
-            <a
-              href="https://www.unisim.co.uk"
-              target="_blank"
-              rel="noreferrer"
-              className="text-slate-700 underline-offset-2 hover:text-orange-700 hover:underline dark:text-slate-200 dark:hover:text-orange-400"
-            >
-              UNI·SIM
-            </a>
+            {t.rich('app.footer', {
+              link: (
+                <a
+                  href="https://www.unisim.co.uk"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-slate-700 underline-offset-2 hover:text-orange-700 hover:underline dark:text-slate-200 dark:hover:text-orange-400"
+                >
+                  UNI·SIM
+                </a>
+              ),
+            })}
           </span>
           <a
             href={REPO_URL}
             target="_blank"
             rel="noreferrer"
-            aria-label="Universal Compress on GitHub"
-            title="View source on GitHub"
+            aria-label={t('app.github_label')}
+            title={t('app.github_tip')}
             className="ml-auto inline-flex shrink-0 items-center gap-1.5 text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">

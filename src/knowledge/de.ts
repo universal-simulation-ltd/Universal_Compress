@@ -20,7 +20,7 @@ Bilder, Video und Ton lassen sich noch viel stärker verkleinern, wenn zusätzli
 
 ## Warum das wichtig ist
 
-Kleinere Dateien sind schneller verschickt, passen unter die Größengrenzen für E-Mail-Anhänge, belegen weniger Platz auf dem Telefon und laden auf einer Webseite schneller. Der Kompromiss läuft immer auf dieselbe Frage hinaus: Wie viel sind Sie bereit dafür aufzugeben? Universal Compress stellt diese Frage nur einmal, mit **Light** (leicht), **Balanced** (ausgewogen) oder **Maximum**, und regelt die Einzelheiten für jede Dateiart.`,
+Kleinere Dateien sind schneller verschickt, passen unter die Größengrenzen für E-Mail-Anhänge, belegen weniger Platz auf dem Telefon und laden auf einer Webseite schneller. Der Kompromiss läuft immer auf dieselbe Frage hinaus: Wie viel sind Sie bereit dafür aufzugeben? Universal Compress stellt diese Frage nur einmal, mit **Leicht**, **Ausgewogen** oder **Maximal**, und regelt die Einzelheiten für jede Dateiart.`,
   },
   {
     id: 'lossless-and-lossy',
@@ -46,9 +46,9 @@ Daraus folgt zweierlei:
 
 ## In Universal Compress
 
-- Ein PDF wird mit **Light** verlustfrei neu gepackt. Der Text bleibt markierbar und durchsuchbar, die Einsparung ist meist bescheiden.
-- Mit **Balanced** oder **Maximum** wird jede Seite eines PDFs zu einem Bild. Die Einsparung ist oft groß, besonders bei Scans, aber der Text lässt sich danach nicht mehr markieren oder durchsuchen.
-- Bilder, Video und Audio werden in verlustbehaftete Formate neu codiert. Die gewählte Stufe legt fest, wie viel Detail gegen Größe getauscht wird, und unter Fine-tune können Sie die genauen Werte selbst einstellen.`,
+- Ein PDF wird mit **Leicht** verlustfrei neu gepackt. Der Text bleibt markierbar und durchsuchbar, die Einsparung ist meist bescheiden.
+- Mit **Ausgewogen** oder **Maximal** wird jede Seite eines PDFs zu einem Bild. Die Einsparung ist oft groß, besonders bei Scans, aber der Text lässt sich danach nicht mehr markieren oder durchsuchen.
+- Bilder, Video und Audio werden in verlustbehaftete Formate neu codiert. Die gewählte Stufe legt fest, wie viel Detail gegen Größe getauscht wird, und unter Feinjustieren können Sie die genauen Werte selbst einstellen.`,
   },
   {
     id: 'why-some-files-barely-shrink',
@@ -76,7 +76,7 @@ Meist schon komprimiert sind:
 
 ## Mehr einsparen
 
-Wird ein Foto oder Video mit Light kaum kleiner, versuchen Sie Balanced oder Maximum. Diese Stufen verringern auch die Pixelmaße des Bildes, und dort liegt meist die eigentliche Einsparung. Bei einem PDF aus gescannten Seiten macht Balanced oft einen großen Unterschied.`,
+Wird ein Foto oder Video mit Leicht kaum kleiner, versuchen Sie Ausgewogen oder Maximal. Diese Stufen verringern auch die Pixelmaße des Bildes, und dort liegt meist die eigentliche Einsparung. Bei einem PDF aus gescannten Seiten macht Ausgewogen oft einen großen Unterschied.`,
   },
   {
     id: 'how-universal-compress-works',
@@ -85,24 +85,24 @@ Wird ein Foto oder Video mit Light kaum kleiner, versuchen Sie Balanced oder Max
     summary: 'Eine Stärke-Einstellung, übersetzt für jede Dateiart.',
     body: `Ziehen Sie eine beliebige Mischung von Dateien hinein, und die App sortiert sie nach Art: PDFs, Videos, Bilder und Audio. Jede Art hat ihr eigenes Optionsfeld, aber alle teilen sich einen Regler.
 
-## Light, Balanced, Maximum
+## Leicht, Ausgewogen, Maximal
 
 Der Stärke-Regler stellt für jede Datei dieselbe Frage: Wie stark soll komprimiert werden? Jede Dateiart übersetzt Ihre Antwort dann in ihre eigenen Einstellungen:
 
-- **PDF.** Light packt die Datei verlustfrei neu. Balanced macht die Seiten zu Bildern in Druckauflösung. Maximum tut dasselbe in Bildschirmauflösung.
-- **Video.** Light behält die ursprüngliche Bildgröße. Balanced begrenzt das Bild auf 1080p und senkt die Bitrate. Maximum begrenzt es auf 720p mit der niedrigsten Bitrate.
-- **Bilder.** Light codiert in hoher Qualität und voller Größe neu. Balanced begrenzt die längste Kante auf 2560 Pixel. Maximum begrenzt sie auf 1600 Pixel bei geringerer Qualität.
-- **Audio.** Light entspricht 192 kbit/s, Balanced 128 kbit/s und Maximum 96 kbit/s in Mono.
+- **PDF.** Leicht packt die Datei verlustfrei neu. Ausgewogen macht die Seiten zu Bildern in Druckauflösung. Maximal tut dasselbe in Bildschirmauflösung.
+- **Video.** Leicht behält die ursprüngliche Bildgröße. Ausgewogen begrenzt das Bild auf 1080p und senkt die Bitrate. Maximal begrenzt es auf 720p mit der niedrigsten Bitrate.
+- **Bilder.** Leicht codiert in hoher Qualität und voller Größe neu. Ausgewogen begrenzt die längste Kante auf 2560 Pixel. Maximal begrenzt sie auf 1600 Pixel bei geringerer Qualität.
+- **Audio.** Leicht entspricht 192 kbit/s, Ausgewogen 128 kbit/s und Maximal 96 kbit/s in Mono.
 
-Bei Video, Bildern und Audio wird alles, was eine Stufe festlegt, unter **Fine-tune** angezeigt, wo Sie jeden Wert ändern können.
+Bei Video, Bildern und Audio wird alles, was eine Stufe festlegt, unter **Feinjustieren** angezeigt, wo Sie jeden Wert ändern können.
 
 ## Gut zu wissen
 
 - **Ausgabeformate.** Video wird als MP4 ausgegeben, Audio als MP3 oder M4A. JPEG- und WebP-Fotos behalten standardmäßig ihr Format, AVIF ebenfalls, sofern der Browser es schreiben kann. PNG-, BMP-, unbewegte GIF- und iPhone-HEIC-Bilder werden standardmäßig zu WebP, weil das meist deutlich kleiner ist. Stattdessen können Sie JPEG oder WebP wählen.
-- **Animierte GIFs bleiben animiert.** Sie werden gesondert behandelt, und mit Maximum wird jedes zweite Einzelbild entfernt, während die Animation ihre Länge behält.
+- **Animierte GIFs bleiben animiert.** Sie werden gesondert behandelt, und mit Maximal wird jedes zweite Einzelbild entfernt, während die Animation ihre Länge behält.
 - **Video braucht einen geeigneten Browser.** Die Videokomprimierung nutzt den eingebauten Video-Encoder des Browsers, den Chrome, Edge und Safari ab 16.4 mitbringen. PDFs, Bilder und Audio funktionieren in jedem aktuellen Browser.
 - **Manche Videocontainer werden nicht unterstützt.** MP4, M4V und MOV funktionieren. MKV, WebM, AVI, WMV und FLV müssen zuerst in MP4 umgewandelt werden.
-- **Gerade keine Datei zur Hand?** **Try with an example photo** auf dem ersten Bildschirm lädt ein Beispielfoto, das in der App enthalten ist. So sehen Sie, was sie kann, bevor Sie Ihre eigenen Dateien verwenden. Wie alles andere verlässt es Ihr Gerät nie.
+- **Gerade keine Datei zur Hand?** **Mit einem Beispielfoto testen** auf dem ersten Bildschirm lädt ein Beispielfoto, das in der App enthalten ist. So sehen Sie, was sie kann, bevor Sie Ihre eigenen Dateien verwenden. Wie alles andere verlässt es Ihr Gerät nie.
 - **Speichern.** Laden Sie die Dateien einzeln herunter oder alle zusammen als ZIP. Dieses ZIP bündelt die Ergebnisse nur; es komprimiert sie nicht weiter.
 - **Beliebig oft ausprobieren.** Ändern Sie die Stufe und komprimieren Sie die ganze Liste erneut, um die Größen zu vergleichen.`,
   },

@@ -52,7 +52,7 @@ export const APP_STRINGS: Dict = {
     noun_other: 'file',
   },
   de: {
-    what_it_does: 'Macht Fotos, Videos, Audio und PDFs kleiner, direkt auf Ihrem Handy. Nichts wird hochgeladen.',
+    what_it_does: 'Macht Fotos, Videos, Audio und PDFs kleiner, direkt auf deinem Handy. Nichts wird hochgeladen.',
     clear_list: 'Liste leeren',
     swipe_remove: 'Entfernen',
     swipe_remove_named: '{name} entfernen',

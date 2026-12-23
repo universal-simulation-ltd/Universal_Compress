@@ -10,7 +10,7 @@ import { APP_STRINGS } from './appStrings'
 type Lang = 'en' | 'fr' | 'es' | 'it' | 'de' | 'pt-BR' | 'pt-PT' | 'tr'
 export type Dict = Record<Lang, Record<string, string>>
 
-const CHROME: Dict = {
+export const CHROME: Dict = {
   en: {
     more: 'More',
     search: 'Search the guides',

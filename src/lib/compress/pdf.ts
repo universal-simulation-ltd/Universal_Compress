@@ -1,6 +1,7 @@
 import { PDFDocument } from 'pdf-lib'
 import { pdfjsLib, type PDFDocumentProxy } from '../pdfjs'
 import { outputName } from '../layout'
+import { readingPdf } from './pdfErrors'
 import type { CompressedFile, Level, PdfSettings } from '../types'
 
 // PDF compression, in two quite different modes.
@@ -36,9 +37,9 @@ export async function compressPdf(
   onProgress(0.05)
 
   if (settings.level === 'light') {
-    const pdf = await PDFDocument.load(sourceBytes, { updateMetadata: false })
+    const pdf = await readingPdf(() => PDFDocument.load(sourceBytes, { updateMetadata: false }))
     onProgress(0.5)
-    const bytes = await pdf.save({ useObjectStreams: true })
+    const bytes = await readingPdf(() => pdf.save({ useObjectStreams: true }))
     onProgress(1)
     return { blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name }
   }
@@ -48,7 +49,7 @@ export async function compressPdf(
   // from pdf-lib's MediaBox, which ignores /Rotate and the CropBox — so a
   // rotated landscape page was squashed into a portrait box. pdf.js's
   // viewport is the page as it is SHOWN, which is what the picture is of.
-  const pdfjsDoc = await pdfjsLib.getDocument({ data: sourceBytes.slice(0) }).promise
+  const pdfjsDoc = await readingPdf(() => pdfjsLib.getDocument({ data: sourceBytes.slice(0) }).promise)
   try {
     const out = await PDFDocument.create()
     const pageCount = pdfjsDoc.numPages
@@ -85,7 +86,7 @@ async function rasterizePageToJpeg(
   renderScale: number,
   jpegQuality: number,
 ): Promise<{ jpeg: Uint8Array; width: number; height: number }> {
-  const page = await pdfjsDoc.getPage(pageIndex + 1)
+  const page = await readingPdf(() => pdfjsDoc.getPage(pageIndex + 1))
   const shown = page.getViewport({ scale: 1 })
   const cap = Math.sqrt(MAX_CANVAS_PIXELS / Math.max(1, shown.width * shown.height))
   const viewport = page.getViewport({ scale: Math.min(renderScale, cap) })
@@ -98,7 +99,7 @@ async function rasterizePageToJpeg(
     // JPEG has no alpha — paint white first so transparent regions don't go black.
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(0, 0, canvas.width, canvas.height)
-    await page.render({ canvasContext: ctx, viewport }).promise
+    await readingPdf(() => page.render({ canvasContext: ctx, viewport }).promise)
     const blob: Blob = await new Promise((resolve, reject) => {
       canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob failed'))), 'image/jpeg', jpegQuality)
     })

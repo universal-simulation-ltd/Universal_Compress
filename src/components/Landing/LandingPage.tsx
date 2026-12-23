@@ -5,6 +5,7 @@ import CompressIllustration from './CompressIllustration'
 import { CONTAINER } from '../../lib/layout'
 import { useThemeStore } from '../../stores/themeStore'
 import { useCompressStore } from '../../stores/compressStore'
+import { getT, useT } from '../../i18n'
 
 /**
  * What the app opens on, before anything has been dropped.
@@ -23,6 +24,7 @@ import { useCompressStore } from '../../stores/compressStore'
  * to be handled twice.
  */
 export default function LandingPage() {
+  const t = useT()
   const theme = useThemeStore((s) => s.effective)
   const addFiles = useCompressStore((s) => s.addFiles)
   const [loadingExample, setLoadingExample] = useState(false)
@@ -37,12 +39,12 @@ export default function LandingPage() {
     setLoadingExample(true)
     try {
       const res = await fetch(`${import.meta.env.BASE_URL}Example_Image.jpg`)
-      if (!res.ok) throw new Error(`Failed to load the example photo (${res.status})`)
+      if (!res.ok) throw new Error(getT()('landing.example_status', { status: res.status }))
       const blob = await res.blob()
       addFiles([new File([blob], 'Example_Image.jpg', { type: blob.type || 'image/jpeg' })])
     } catch (err) {
       console.error(err)
-      phoneAlert(`Couldn't load the example photo: ${(err as Error).message}`)
+      phoneAlert(getT()('landing.example_failed', { why: (err as Error).message }))
     } finally {
       setLoadingExample(false)
     }
@@ -68,13 +70,15 @@ export default function LandingPage() {
             lay the whole column out wider than the phone. */}
         <div className="order-1 min-w-0 lg:order-2">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
-            Smaller files, <span className="text-orange-600 dark:text-orange-400">same quality</span>.
+            {t.rich('landing.headline', {
+              accent: <span className="text-orange-600 dark:text-orange-400">{t('landing.headline_accent')}</span>,
+            })}
           </h1>
           {/* What goes in and where it happens, first. "The settings for
               whatever you dropped appear next to it" explained the next
               screen's layout to someone deciding whether to drop anything. */}
           <p className="mt-3 max-w-md text-slate-600 dark:text-slate-300">
-            Make PDFs, videos, photos and audio smaller, right here on your device. Drop one or many.
+            {t('landing.lead')}
           </p>
 
           {/* The front door is where files come in, with nothing in frame yet:
@@ -91,12 +95,12 @@ export default function LandingPage() {
               className={`${buttonClass()} mt-5 w-full disabled:cursor-wait`}
             >
               <span aria-hidden="true">🧪</span>
-              {loadingExample ? 'Loading example…' : 'Try with an example photo'}
+              {loadingExample ? t('landing.example_loading') : t('landing.example')}
             </button>
 
             <div className="mt-5 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-              <span>what it takes</span>
+              <span>{t('landing.takes')}</span>
               <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
             </div>
 
@@ -106,12 +110,12 @@ export default function LandingPage() {
                 says the same thing at more length; here it is the short form,
                 because the circle above it is the thing to read first. */}
             <ul className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> PDF, scans included</li>
+              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> {t('landing.takes_pdf')}</li>
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> MP4, M4V, MOV</li>
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> JPEG, PNG, WebP, HEIC</li>
               <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> MP3, WAV, M4A, FLAC</li>
-              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> Mixed drops, one queue</li>
-              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> Batch ZIP download</li>
+              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> {t('landing.takes_mixed')}</li>
+              <li className="flex items-center gap-2"><span className="text-orange-700 dark:text-orange-400">✓</span> {t('landing.takes_zip')}</li>
             </ul>
           </div>
 

@@ -1,5 +1,5 @@
 import type { MaxHeight, VideoProbe, VideoQuality } from '@unisim/media'
-import type { FileKind } from './kinds'
+import type { BasicTranslator } from '../i18n/runtime.ts'
 
 /**
  * One strength control, spoken the same way for every kind of file.
@@ -15,34 +15,14 @@ import type { FileKind } from './kinds'
  */
 export type Level = 'light' | 'balanced' | 'maximum'
 
-export const LEVELS: { value: Level; label: string }[] = [
-  { value: 'light', label: 'Light' },
-  { value: 'balanced', label: 'Balanced' },
-  { value: 'maximum', label: 'Maximum' },
-]
+export const LEVELS: { value: Level }[] = [{ value: 'light' }, { value: 'balanced' }, { value: 'maximum' }]
 
-/** What each level means, per kind, in one line a non-expert can act on. */
-export const LEVEL_BLURB: Record<FileKind, Record<Level, string>> = {
-  pdf: {
-    light: 'Repacks the file losslessly. Text stays selectable and searchable; the saving is modest.',
-    balanced: 'Pages become images at print resolution. Big saving on scans and image-heavy files — text stops being selectable.',
-    maximum: 'Pages become images at screen resolution. The smallest a PDF gets here, and the most visible loss.',
-  },
-  video: {
-    light: 'Keeps the original frame size and encodes generously. Good when the file is only a little too big.',
-    balanced: 'Caps the picture at 1080p and drops the bitrate. The setting for most "too big to email" videos.',
-    maximum: 'Caps at 720p with the lowest bitrate. Small enough to message; visibly softer on a big screen.',
-  },
-  image: {
-    light: 'Re-encodes at high quality, original dimensions. Usually invisible.',
-    balanced: 'Longest edge capped at 2560 px and quality reduced. Right for anything going on a web page.',
-    maximum: 'Longest edge capped at 1600 px, quality low. Right for thumbnails and email attachments.',
-  },
-  audio: {
-    light: '192 kbps — transparent for speech, near-transparent for music.',
-    balanced: '128 kbps — the usual choice, and about a third the size of most sources.',
-    maximum: '96 kbps and mixed to mono. Fine for voice notes and interviews, thin for music.',
-  },
+/**
+ * The three levels with their names, for the picker. What each one means for
+ * each kind of file is `levels.<kind>_<level>` in `src/i18n/`.
+ */
+export function levelOptions(t: BasicTranslator): { value: Level; label: string }[] {
+  return LEVELS.map(({ value }) => ({ value, label: t(`levels.${value}`) }))
 }
 
 // ── PDF ──────────────────────────────────────────────────────────────────────

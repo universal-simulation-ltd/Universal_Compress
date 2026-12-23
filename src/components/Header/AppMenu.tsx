@@ -1,6 +1,7 @@
 import { MENU, type MenuTheme } from '@unisim/sdk'
 import { useCompressStore } from '../../stores/compressStore'
 import { useThemeStore } from '../../stores/themeStore'
+import { useT } from '../../i18n'
 
 // The per-app actions that slot into <UniversalAppsNavBar />'s `actions` prop —
 // ROWS ONLY, no trigger and no panel of its own. The SDK renders them inside the
@@ -47,6 +48,7 @@ const ROW: Record<MenuTheme, {
 }
 
 export default function AppMenu() {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const running = useCompressStore((s) => s.running)
   const clearQueue = useCompressStore((s) => s.clearQueue)
@@ -54,7 +56,7 @@ export default function AppMenu() {
 
   return (
     <>
-      <MenuRow theme={theme} icon="🧹" label="Clear the list" disabled={running || items.length === 0} onClick={clearQueue} />
+      <MenuRow theme={theme} icon="🧹" label={t('menu.clear')} disabled={running || items.length === 0} onClick={clearQueue} />
     </>
   )
 }

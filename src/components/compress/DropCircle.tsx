@@ -3,6 +3,7 @@ import DropWatermark from '../Landing/DropWatermark'
 import { ACCEPT } from '../../lib/kinds'
 import { formatBytes, savingPercent } from '../../lib/layout'
 import { useCompressStore, totals, type Item } from '../../stores/compressStore'
+import { useT } from '../../i18n'
 
 /**
  * The circle. It is the whole front of the app.
@@ -19,12 +20,13 @@ import { useCompressStore, totals, type Item } from '../../stores/compressStore'
  * "compress these, and now these as well" is what people actually do.
  */
 export default function DropCircle() {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const running = useCompressStore((s) => s.running)
   const addFiles = useCompressStore((s) => s.addFiles)
 
-  const t = totals(items)
-  const empty = t.eligible === 0
+  const sums = totals(items)
+  const empty = sums.eligible === 0
 
   // The mechanics — drag depth, the hidden input, click and Enter and Space,
   // resetting the value so the same file can be picked twice — now live in the
@@ -38,14 +40,14 @@ export default function DropCircle() {
   const drop = useFileDrop({
     onFiles: addFiles,
     accept: ACCEPT,
-    label: empty ? 'Drop a file here, or click to browse' : 'Drop more files here, or click to browse',
+    label: empty ? t('drop.label_empty') : t('drop.label_more'),
     pageWide: true,
   })
 
   // While the run is going the ring tracks it; once everything has finished it
   // stays full, so a completed batch reads as complete rather than snapping back
   // to empty.
-  const fill = running ? t.progress : t.done > 0 && t.pending === 0 ? 1 : t.eligible > 0 ? t.progress : 0
+  const fill = running ? sums.progress : sums.done > 0 && sums.pending === 0 ? 1 : sums.eligible > 0 ? sums.progress : 0
 
   return (
     <div className="flex flex-col items-center">
@@ -87,13 +89,15 @@ export default function DropCircle() {
       {/* From `pageOver`, not `over`: on the ring itself the ring answers. */}
       <DropAnywhere
         show={drop.pageOver}
-        hint={empty ? 'PDF · MP4 · MOV · JPEG · PNG · WebP · MP3 · WAV · M4A' : 'Adds to the queue'}
+        title={t('drop.anywhere')}
+        hint={empty ? 'PDF · MP4 · MOV · JPEG · PNG · WebP · MP3 · WAV · M4A' : t('drop.adds')}
       />
     </div>
   )
 }
 
 function EmptyCentre({ over }: { over: boolean }) {
+  const t = useT()
   return (
     <>
       <svg
@@ -114,34 +118,35 @@ function EmptyCentre({ over }: { over: boolean }) {
         <path d="M9.5 18.5 12 16l2.5 2.5" />
         <path d="M4 12h16" />
       </svg>
-      <span className="text-[15px] font-bold text-slate-900 dark:text-slate-100">Drop any file here</span>
+      <span className="text-[15px] font-bold text-slate-900 dark:text-slate-100">{t('drop.here')}</span>
       <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
         PDF · MP4 · MOV · JPEG · PNG · WebP · MP3 · WAV · M4A
       </span>
-      <span className="mt-1 text-[11px] text-slate-400">or click to browse</span>
+      <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
     </>
   )
 }
 
 function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
-  const t = totals(items)
-  const finished = t.done > 0 && t.pending === 0 && !running
+  const t = useT()
+  const sums = totals(items)
+  const finished = sums.done > 0 && sums.pending === 0 && !running
 
   if (running) {
-    const pct = Math.round(t.progress * 100)
+    const pct = Math.round(sums.progress * 100)
     return (
       <>
-        <span className="text-[34px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{pct}%</span>
-        <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">Compressing…</span>
+        <span className="text-[34px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.pct(pct)}</span>
+        <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">{t('drop.compressing')}</span>
         <span className="text-[11px] tabular-nums text-slate-400">
-          {t.done} of {t.eligible} done
+          {t('drop.done_of', { done: t.num(sums.done), total: t.num(sums.eligible) })}
         </span>
       </>
     )
   }
 
   if (finished) {
-    const saved = savingPercent(t.bytesInDone, t.bytesOutDone)
+    const saved = savingPercent(sums.bytesInDone, sums.bytesOutDone)
     // A batch that got no smaller says so. Rounding a 0.4% saving up to a
     // triumphant number is exactly the kind of thing that makes a tool feel like
     // it is selling you something.
@@ -151,13 +156,13 @@ function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
         <span
           className={`text-[38px] font-bold leading-none tabular-nums ${grew ? 'text-slate-400' : 'text-[#2F9E57] dark:text-emerald-400'}`}
         >
-          {grew ? '—' : `−${saved}%`}
+          {grew ? t.pct(0) : `−${t.pct(saved)}`}
         </span>
         <span className="mt-1.5 text-[12px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">
-          {formatBytes(t.bytesInDone)} → {formatBytes(t.bytesOutDone)}
+          {formatBytes(t, sums.bytesInDone)} → {formatBytes(t, sums.bytesOutDone)}
         </span>
         <span className="text-[11px] text-slate-400">
-          {grew ? 'already as small as it goes' : `${t.done} file${t.done === 1 ? '' : 's'} compressed`}
+          {grew ? t('drop.smallest') : t.plural('drop.compressed', sums.done)}
         </span>
       </>
     )
@@ -166,13 +171,13 @@ function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
   return (
     <>
       <span className="text-[30px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">
-        {t.eligible}
+        {t.num(sums.eligible)}
       </span>
       <span className="mt-1 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
-        file{t.eligible === 1 ? '' : 's'} ready
+        {t.plural('drop.ready', sums.eligible)}
       </span>
-      <span className="text-[11px] tabular-nums text-slate-400">{formatBytes(t.bytesIn)}</span>
-      <span className="mt-1.5 text-[10.5px] text-slate-400">drop more, or press Compress</span>
+      <span className="text-[11px] tabular-nums text-slate-400">{formatBytes(t, sums.bytesIn)}</span>
+      <span className="mt-1.5 text-[10.5px] text-slate-400">{t('drop.more')}</span>
     </>
   )
 }

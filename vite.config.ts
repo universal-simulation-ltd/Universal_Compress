@@ -60,7 +60,7 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: 'Universal Compress',
           short_name: 'UniCompress',
-          description: 'Drop any file, make it smaller — PDF, video, images and audio, compressed in your browser',
+          description: 'Drop any file, make it smaller: PDF, video, images and audio, compressed in your browser',
           theme_color: '#0f172a',
           background_color: '#f1f5f9',
           display: 'standalone',

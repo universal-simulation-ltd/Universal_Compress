@@ -2,6 +2,7 @@ import { APP_MARKS, useFileDrop } from '@unisim/sdk'
 import { ACCEPT, kindLabel, type DetectedKind, type FileKind } from '../../lib/kinds'
 import { formatBytes } from '../../lib/layout'
 import { useCompressStore, type Item } from '../../stores/compressStore'
+import { useT } from '../../i18n'
 
 /**
  * What you dropped, under the circle — one tile per kind, wearing the mark of
@@ -52,6 +53,7 @@ const RESOLVE_MARKS = `
 `
 
 export default function KindStrip() {
+  const t = useT()
   const items = useCompressStore((s) => s.items)
   const addFiles = useCompressStore((s) => s.addFiles)
 
@@ -64,7 +66,7 @@ export default function KindStrip() {
     onFiles: addFiles,
     accept: ACCEPT,
     clickToBrowse: true,
-    label: 'Add more files',
+    label: t('kinds.add_files'),
   })
 
   if (items.length === 0) return null
@@ -102,11 +104,11 @@ export default function KindStrip() {
           )}
           <span className="text-center text-[11.5px] font-bold leading-tight text-slate-800 dark:text-slate-100">
             {g.kind === 'unsupported'
-              ? g.count === 1 ? '1 not supported' : `${g.count} not supported`
-              : kindLabel(g.kind, g.count)}
+              ? t.plural('kinds.unsupported', g.count)
+              : kindLabel(t, g.kind, g.count)}
           </span>
           {g.kind !== 'unsupported' && (
-            <span className="text-[10.5px] tabular-nums text-slate-400">{formatBytes(g.bytes)}</span>
+            <span className="text-[10.5px] tabular-nums text-slate-400">{formatBytes(t, g.bytes)}</span>
           )}
         </div>
       ))}
@@ -115,7 +117,7 @@ export default function KindStrip() {
           where the eye already is once there is something in the queue. */}
       <div
         {...add.dropzoneProps}
-        title="Add more files"
+        title={t('kinds.add_files')}
         className={`flex w-[108px] cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border border-dashed px-2 py-2.5 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 ${
           add.over
             ? 'border-orange-400 bg-orange-50 dark:bg-orange-950/40'
@@ -132,8 +134,8 @@ export default function KindStrip() {
             <path d="M10 4v12M4 10h12" />
           </svg>
         </span>
-        <span className="text-center text-[11.5px] font-bold leading-tight text-slate-700 dark:text-slate-200">Add more</span>
-        <span className="text-[10.5px] text-slate-400">or drop</span>
+        <span className="text-center text-[11.5px] font-bold leading-tight text-slate-700 dark:text-slate-200">{t('kinds.add')}</span>
+        <span className="text-[10.5px] text-slate-400">{t('kinds.or_drop')}</span>
       </div>
 
       <input {...add.inputProps} className="hidden" />

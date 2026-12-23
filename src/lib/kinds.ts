@@ -7,6 +7,8 @@
 // explaining itself, because "I dragged eight files in and six appeared" is a
 // worse experience than a clear no.
 
+import type { BasicTranslator, MessageKey, Vars } from '../i18n/runtime.ts'
+
 export type FileKind = 'pdf' | 'video' | 'image' | 'audio'
 export type DetectedKind = FileKind | 'unsupported'
 
@@ -33,26 +35,32 @@ export const AUDIO_EXTS = ['mp3', 'wav', 'm4a', 'aac', 'flac', 'ogg', 'oga', 'op
  * demuxer this app doesn't have" beats "unsupported file" — one tells you to go
  * and remux, the other tells you nothing.
  */
-const KNOWN_REFUSALS: Record<string, string> = {
-  mkv: 'MKV needs a demuxer this app doesn’t carry — remux to MP4 first and it will compress fine.',
-  webm: 'WebM isn’t an MP4 container, so the demuxer here can’t open it. MP4, M4V and MOV all work.',
-  avi: 'AVI is an older container this app can’t open. Remux to MP4 first.',
-  wmv: 'WMV is a Windows-only container with no browser decoder. Remux to MP4 first.',
-  flv: 'FLV has no browser decoder. Remux to MP4 first.',
-  zip: 'A ZIP is already compressed — squeezing it again would only make it bigger.',
-  rar: 'A RAR is already compressed — squeezing it again would only make it bigger.',
-  '7z': 'A 7z archive is already compressed — squeezing it again would only make it bigger.',
-  gz: 'A .gz is already compressed — squeezing it again would only make it bigger.',
-  docx: 'Office files are ZIPs of XML — already compressed, and re-packing them risks the document. Export to PDF and compress that.',
-  xlsx: 'Office files are ZIPs of XML — already compressed, and re-packing them risks the document. Export to PDF and compress that.',
-  pptx: 'Office files are ZIPs of XML — already compressed. Export to PDF and compress that, which is usually a big win for slide decks.',
-  svg: 'An SVG is text, not pixels — there is nothing here to re-encode. Minify it instead.',
+const KNOWN_REFUSALS: Record<string, MessageKey> = {
+  mkv: 'refuse.mkv',
+  webm: 'refuse.webm',
+  avi: 'refuse.avi',
+  wmv: 'refuse.wmv',
+  flv: 'refuse.flv',
+  zip: 'refuse.zip',
+  rar: 'refuse.rar',
+  '7z': 'refuse.sevenzip',
+  gz: 'refuse.gz',
+  docx: 'refuse.office',
+  xlsx: 'refuse.office',
+  pptx: 'refuse.slides',
+  svg: 'refuse.svg',
+}
+
+/** Which sentence explains the refusal. Translated where it is shown, so it follows a language change. */
+export interface Refusal {
+  key: MessageKey
+  vars?: Vars
 }
 
 export interface Detection {
   kind: DetectedKind
-  /** Present only when `kind` is 'unsupported'. A sentence, not a code. */
-  reason?: string
+  /** Present only when `kind` is 'unsupported'. */
+  reason?: Refusal
 }
 
 export function detectKind(file: File): Detection {
@@ -65,7 +73,7 @@ export function detectKind(file: File): Detection {
   if (AUDIO_EXTS.includes(ext)) return { kind: 'audio' }
 
   const refusal = KNOWN_REFUSALS[ext]
-  if (refusal) return { kind: 'unsupported', reason: refusal }
+  if (refusal) return { kind: 'unsupported', reason: { key: refusal } }
 
   // No extension we know. Fall back to the MIME type, which is right often
   // enough to be worth asking — but only for the families we can actually
@@ -77,9 +85,7 @@ export function detectKind(file: File): Detection {
 
   return {
     kind: 'unsupported',
-    reason: ext
-      ? `.${ext} isn’t a format this app can open. It handles PDF, MP4/M4V/MOV, JPEG/PNG/WebP/AVIF/HEIC/GIF/BMP and the common audio formats.`
-      : 'This file has no extension and no recognisable type, so there is nothing to tell us how to open it.',
+    reason: ext ? { key: 'refuse.unknown', vars: { ext } } : { key: 'refuse.no_extension' },
   }
 }
 
@@ -101,18 +107,8 @@ export function extensionOf(filename: string): string {
 }
 
 /** Plural-aware label for a group of files of one kind — "3 images", "1 PDF". */
-export function kindLabel(kind: FileKind, count: number): string {
-  const one = count === 1
-  switch (kind) {
-    case 'pdf':
-      return one ? '1 PDF' : `${count} PDFs`
-    case 'video':
-      return one ? '1 video' : `${count} videos`
-    case 'image':
-      return one ? '1 image' : `${count} images`
-    case 'audio':
-      return one ? '1 audio file' : `${count} audio files`
-  }
+export function kindLabel(t: BasicTranslator, kind: FileKind, count: number): string {
+  return t.plural(`kinds.${kind}`, count)
 }
 
 /** Order the option panels appear in — heaviest job first, so it reads top-down. */

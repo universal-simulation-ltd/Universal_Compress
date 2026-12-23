@@ -1,8 +1,12 @@
 import { useRef } from 'react'
 import { useIllustrationClock } from '@unisim/sdk'
+import { useT } from '../../i18n'
+import { formatBytes } from '../../lib/layout'
 
 /** One sweep of the loop, frame 0 → frame 10, in ms. It runs straight back down. */
 const SWEEP_MS = 5200
+
+const MB = 1024 * 1024
 
 /**
  * The landing illustration: a small pile of files — a PDF, a photo and a video —
@@ -42,6 +46,7 @@ const SWEEP_MS = 5200
  * with the thing they came to click. It settles on frame 0 and stays there.
  */
 export default function CompressIllustration() {
+  const t = useT()
   const ref = useRef<HTMLDivElement>(null)
   useIllustrationClock(ref, { sweepMs: SWEEP_MS })
 
@@ -129,7 +134,7 @@ export default function CompressIllustration() {
         <g className="cmp-badge" style={{ transformOrigin: '378px 172px' }}>
           <rect className="cmp-badge-bg" x="330" y="150" width="96" height="44" rx="22" fill="#ecfdf5" stroke="#10b981" strokeWidth="2" />
           <text x="378" y="180" textAnchor="middle" className="cmp-badge-text" fontSize="21" fontWeight="700" fill="#059669" fontFamily="ui-sans-serif, system-ui">
-            −62%
+            −{t.pct(62)}
           </text>
         </g>
 
@@ -138,10 +143,10 @@ export default function CompressIllustration() {
             unreadable for the whole overlap. Megabytes, not pixels — nothing
             about the file you get back is any smaller to look at. */}
         <text className="cmp-size-before cmp-ink-muted" x="250" y="402" textAnchor="middle" fontSize="17" fill="#64748b" fontFamily="ui-sans-serif, system-ui">
-          3 files · 14.2 MB
+          {t.plural('list.files', 3)} · {formatBytes(t, 14.2 * MB)}
         </text>
         <text className="cmp-size-after cmp-ink" x="250" y="402" textAnchor="middle" fontSize="17" fontWeight="600" fill="#0f172a" fontFamily="ui-sans-serif, system-ui">
-          3 files · 5.4 MB
+          {t.plural('list.files', 3)} · {formatBytes(t, 5.4 * MB)}
         </text>
       </svg>
     </div>

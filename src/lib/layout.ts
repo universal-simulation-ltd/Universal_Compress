@@ -1,18 +1,25 @@
 import { versionedName } from '@unisim/sdk'
+import type { BasicTranslator } from '../i18n/runtime.ts'
 // The single page container. The navbar (via the SDK's `contentClassName`), the
 // circle, the options column and the footer all share it, so the suite switcher
 // lines up with the circle and the file list with the footer's GitHub link — at
 // every breakpoint. Change it here or not at all.
 export const CONTAINER = 'mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8'
 
-/** "14.2 MB" — file sizes, always one decimal above a kilobyte. */
-export function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
+/** "14.2 MB", "14,2 Mo" — file sizes, always one decimal above a kilobyte. */
+export function formatBytes(t: BasicTranslator, bytes: number): string {
+  const n = (value: number, digits: number) =>
+    new Intl.NumberFormat(t.locale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: false,
+    }).format(value)
+  if (bytes < 1024) return t('units.b', { n: n(bytes, 0) })
   const kb = bytes / 1024
-  if (kb < 1024) return `${kb.toFixed(0)} KB`
+  if (kb < 1024) return t('units.kb', { n: n(kb, 0) })
   const mb = kb / 1024
-  if (mb < 1024) return `${mb.toFixed(1)} MB`
-  return `${(mb / 1024).toFixed(2)} GB`
+  if (mb < 1024) return t('units.mb', { n: n(mb, 1) })
+  return t('units.gb', { n: n(mb / 1024, 2) })
 }
 
 /**

@@ -20,7 +20,7 @@ Resimler, video ve ses, pek fark edilmeyen ayrıntılar da atılarak çok daha f
 
 ## Neden önemli
 
-Küçük dosyalar daha hızlı gönderilir, e-posta eki sınırlarına sığar, telefonunuzda daha az yer kaplar ve bir web sayfasında daha hızlı yüklenir. Denge her zaman aynı soruya dayanır: Buna ulaşmak için ne kadarından vazgeçmeye hazırsınız? Universal Compress bu soruyu yalnızca bir kez, **Light** (hafif), **Balanced** (dengeli) veya **Maximum** (en yüksek) seçenekleriyle sorar ve her dosya türü için ayrıntıları kendisi ayarlar.`,
+Küçük dosyalar daha hızlı gönderilir, e-posta eki sınırlarına sığar, telefonunuzda daha az yer kaplar ve bir web sayfasında daha hızlı yüklenir. Denge her zaman aynı soruya dayanır: Buna ulaşmak için ne kadarından vazgeçmeye hazırsınız? Universal Compress bu soruyu yalnızca bir kez, **Hafif**, **Dengeli** veya **En yüksek** seçenekleriyle sorar ve her dosya türü için ayrıntıları kendisi ayarlar.`,
   },
   {
     id: 'lossless-and-lossy',
@@ -46,9 +46,9 @@ Bundan iki sonuç çıkar:
 
 ## Universal Compress'te
 
-- **Light** seçeneğinde bir PDF kayıpsız olarak yeniden paketlenir. Metin seçilebilir ve aranabilir kalır; kazanç genellikle mütevazıdır.
-- **Balanced** veya **Maximum** seçeneğinde PDF'nin her sayfası bir resme dönüştürülür. Kazanç özellikle taranmış belgelerde çoğu zaman büyüktür, ancak metin artık seçilemez ve aranamaz.
-- Resimler, video ve ses kayıplı biçimlerde yeniden kodlanır. Seçtiğiniz düzey, boyut karşılığında ne kadar ayrıntıdan vazgeçileceğini belirler; Fine-tune altındaki seçeneklerle tam değerleri kendiniz ayarlayabilirsiniz.`,
+- **Hafif** seçeneğinde bir PDF kayıpsız olarak yeniden paketlenir. Metin seçilebilir ve aranabilir kalır; kazanç genellikle mütevazıdır.
+- **Dengeli** veya **En yüksek** seçeneğinde PDF'nin her sayfası bir resme dönüştürülür. Kazanç özellikle taranmış belgelerde çoğu zaman büyüktür, ancak metin artık seçilemez ve aranamaz.
+- Resimler, video ve ses kayıplı biçimlerde yeniden kodlanır. Seçtiğiniz düzey, boyut karşılığında ne kadar ayrıntıdan vazgeçileceğini belirler; İnce ayar altındaki seçeneklerle tam değerleri kendiniz ayarlayabilirsiniz.`,
   },
   {
     id: 'why-some-files-barely-shrink',
@@ -76,7 +76,7 @@ Genellikle zaten sıkıştırılmış olanlar:
 
 ## Daha fazla kazanç elde etmek
 
-Bir fotoğraf ya da video Light ile neredeyse hiç küçülmüyorsa Balanced veya Maximum'u deneyin. Bu düzeyler resmin piksel boyutlarını da küçültür ve asıl kazanç genellikle buradadır. Taranmış sayfalardan oluşan bir PDF için Balanced çoğu zaman büyük fark yaratır.`,
+Bir fotoğraf ya da video Hafif ile neredeyse hiç küçülmüyorsa Dengeli veya En yüksek seçeneğini deneyin. Bu düzeyler resmin piksel boyutlarını da küçültür ve asıl kazanç genellikle buradadır. Taranmış sayfalardan oluşan bir PDF için Dengeli çoğu zaman büyük fark yaratır.`,
   },
   {
     id: 'how-universal-compress-works',
@@ -85,24 +85,24 @@ Bir fotoğraf ya da video Light ile neredeyse hiç küçülmüyorsa Balanced vey
     summary: 'Her dosya türüne göre uyarlanan tek bir güç ayarı.',
     body: `İstediğiniz dosyaları karışık olarak bırakın; uygulama onları türüne göre ayırır: PDF'ler, videolar, resimler ve ses. Her türün kendi seçenek paneli vardır, ancak hepsi tek bir denetimi paylaşır.
 
-## Light, Balanced, Maximum
+## Hafif, Dengeli, En yüksek
 
 Güç denetimi her dosya için aynı soruyu sorar: Ne kadar sıkıştırılsın? Ardından her dosya türü cevabınızı kendi ayarlarına dönüştürür:
 
-- **PDF.** Light dosyayı kayıpsız olarak yeniden paketler. Balanced sayfaları baskı çözünürlüğünde resimlere dönüştürür. Maximum aynısını ekran çözünürlüğünde yapar.
-- **Video.** Light özgün kare boyutunu korur. Balanced görüntüyü 1080p ile sınırlar ve bit hızını düşürür. Maximum görüntüyü 720p ile ve en düşük bit hızıyla sınırlar.
-- **Resimler.** Light yüksek kalitede ve tam boyutta yeniden kodlar. Balanced en uzun kenarı 2560 pikselle sınırlar. Maximum daha düşük kaliteyle 1600 pikselle sınırlar.
-- **Ses.** Light 192 kbps, Balanced 128 kbps, Maximum ise mono olarak 96 kbps'dir.
+- **PDF.** Hafif dosyayı kayıpsız olarak yeniden paketler. Dengeli sayfaları baskı çözünürlüğünde resimlere dönüştürür. En yüksek aynısını ekran çözünürlüğünde yapar.
+- **Video.** Hafif özgün kare boyutunu korur. Dengeli görüntüyü 1080p ile sınırlar ve bit hızını düşürür. En yüksek görüntüyü 720p ile ve en düşük bit hızıyla sınırlar.
+- **Resimler.** Hafif yüksek kalitede ve tam boyutta yeniden kodlar. Dengeli en uzun kenarı 2560 pikselle sınırlar. En yüksek daha düşük kaliteyle 1600 pikselle sınırlar.
+- **Ses.** Hafif 192 kbps, Dengeli 128 kbps, En yüksek ise mono olarak 96 kbps'dir.
 
-Video, resim ve seste bir düzeyin seçtiği her şey **Fine-tune** altında gösterilir ve oradan istediğiniz değeri değiştirebilirsiniz.
+Video, resim ve seste bir düzeyin seçtiği her şey **İnce ayar** altında gösterilir ve oradan istediğiniz değeri değiştirebilirsiniz.
 
 ## Bilmekte yarar var
 
 - **Çıktı biçimleri.** Video MP4 olarak çıkar. Ses MP3 veya M4A olarak çıkar. JPEG ve WebP fotoğraflar varsayılan olarak biçimlerini korur; tarayıcı yazabiliyorsa AVIF de korunur. PNG, BMP, hareketsiz GIF ve iPhone HEIC resimleri varsayılan olarak WebP'ye dönüştürülür, çünkü bu genellikle çok daha küçüktür. Bunun yerine JPEG veya WebP seçebilirsiniz.
-- **Hareketli GIF'ler hareketli kalır.** Bunlar ayrı bir işlemden geçer ve Maximum'da her iki kareden biri atılırken animasyonun süresi korunur.
+- **Hareketli GIF'ler hareketli kalır.** Bunlar ayrı bir işlemden geçer ve En yüksek düzeyinde her iki kareden biri atılırken animasyonun süresi korunur.
 - **Video için uygun bir tarayıcı gerekir.** Video sıkıştırma, tarayıcının yerleşik video kodlayıcısını kullanır; bu kodlayıcı Chrome, Edge ve Safari 16.4 ve sonrasında bulunur. PDF'ler, resimler ve ses güncel her tarayıcıda çalışır.
 - **Bazı video kapsayıcıları desteklenmez.** MP4, M4V ve MOV çalışır. MKV, WebM, AVI, WMV ve FLV dosyalarının önce MP4'e dönüştürülmesi gerekir.
-- **Elinizde dosya yok mu?** İlk ekrandaki **Try with an example photo**, uygulamayla birlikte gelen örnek bir fotoğrafı yükler; böylece kendi dosyalarınızı kullanmadan önce ne yaptığını görebilirsiniz. Diğer her şey gibi bu da cihazınızdan hiç çıkmaz.
+- **Elinizde dosya yok mu?** İlk ekrandaki **Örnek bir fotoğrafla deneyin**, uygulamayla birlikte gelen örnek bir fotoğrafı yükler; böylece kendi dosyalarınızı kullanmadan önce ne yaptığını görebilirsiniz. Diğer her şey gibi bu da cihazınızdan hiç çıkmaz.
 - **Kaydetme.** Dosyaları tek tek ya da hepsini birden bir ZIP olarak indirin. Bu ZIP yalnızca sonuçları bir araya getirir; onları daha fazla sıkıştırmaz.
 - **İstediğiniz kadar yeniden deneyin.** Düzeyi değiştirip tüm listeyi yeniden sıkıştırarak boyutları karşılaştırabilirsiniz.`,
   },
