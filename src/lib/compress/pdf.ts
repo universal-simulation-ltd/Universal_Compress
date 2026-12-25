@@ -44,7 +44,7 @@ export async function compressPdf(
     return { blob: new Blob([bytes as BlobPart], { type: 'application/pdf' }), name }
   }
 
-  const { renderScale, jpegQuality } = RASTER[settings.level]
+  const { renderScale, jpegQuality } = settings.raster ?? RASTER[settings.level]
   // ⚠️ pdf.js alone, for the pixels AND the page size. The size used to come
   // from pdf-lib's MediaBox, which ignores /Rotate and the CropBox — so a
   // rotated landscape page was squashed into a portrait box. pdf.js's

@@ -119,7 +119,16 @@ export const fr: Dict = {
     takes_images: 'JPEG, PNG, WebP, AVIF, HEIC, GIF et BMP, réencodés et redimensionnés si vous le souhaitez. Les GIF animés restent animés.',
     takes_audio: 'MP3, WAV, M4A, FLAC, OGG et AIFF réencodés en MP3 ou M4A.',
   },
+  fit: {
+    title: 'Tenir sous',
+    off: 'Sans limite',
+    email: 'E-mail ({size})',
+    other: 'Autre, en Mo',
+    over: 'Impossible de passer sous la taille demandée.',
+    rasterised: 'Les pages sont devenues des images pour tenir : le texte n’est plus sélectionnable.',
+  },
   action: {
+    cancel: 'Annuler',
     compress_one: 'Compresser {count} fichier',
     compress_other: 'Compresser {count} fichiers',
     again: 'Compresser à nouveau',

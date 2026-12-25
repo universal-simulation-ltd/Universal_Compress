@@ -5,6 +5,8 @@ import { probeDimensions, probeGifFrames } from '../lib/compress/image'
 import { probeVideo } from '../lib/compress/video'
 import { probeDuration } from '../lib/compress/audio'
 import { saveBlob } from '../lib/download'
+import { cancellable, CancelledError } from '../lib/cancel'
+import { fitRungs } from '../lib/compress/fit'
 import { uniqueNames } from '../lib/layout'
 import { createZip } from '@unisim/media'
 import {
@@ -50,6 +52,10 @@ export interface Item {
    * liar.
    */
   keptOriginal?: boolean
+  /** Even the harshest try came out over the size asked for. */
+  overLimit?: boolean
+  /** A PDF asked to stay text became pictures of its pages, to fit. */
+  rasterised?: boolean
 }
 
 /** A file taken off the list by `takeItem`, and where it was. */
@@ -66,6 +72,9 @@ interface CompressState {
   video: VideoCompressSettings
   image: ImageSettings
   audio: AudioSettings
+  /** "Fit under": bytes every file has to come in below. Null = no limit. */
+  limit: number | null
+  setLimit(limit: number | null): void
 
   addFiles(files: File[]): void
   removeItem(id: string): void
@@ -83,12 +92,16 @@ interface CompressState {
   updateAudio(patch: Partial<AudioSettings>): void
 
   compressAll(): Promise<void>
+  /** Stop the run in progress. Finished files are kept; the rest stay queued. */
+  cancel(): void
   requeueAll(): void
   downloadItem(id: string): void
   downloadAll(): Promise<void>
 }
 
 let nextId = 1
+/** The run in progress, for Cancel. */
+let run: AbortController | null = null
 
 export const useCompressStore = create<CompressState>((set, get) => ({
   items: [],
@@ -97,6 +110,15 @@ export const useCompressStore = create<CompressState>((set, get) => ({
   video: DEFAULT_VIDEO_SETTINGS,
   image: DEFAULT_IMAGE_SETTINGS,
   audio: DEFAULT_AUDIO_SETTINGS,
+  limit: null,
+
+  setLimit(limit) {
+    set({ limit })
+  },
+
+  cancel() {
+    run?.abort()
+  },
 
   addFiles(files) {
     const added: Item[] = files.map((file) => {
@@ -147,6 +169,7 @@ export const useCompressStore = create<CompressState>((set, get) => ({
       video: DEFAULT_VIDEO_SETTINGS,
       image: DEFAULT_IMAGE_SETTINGS,
       audio: DEFAULT_AUDIO_SETTINGS,
+      limit: null,
     })
   },
 
@@ -191,6 +214,7 @@ export const useCompressStore = create<CompressState>((set, get) => ({
   async compressAll() {
     if (get().running) return
     set({ running: true })
+    const { signal } = (run = new AbortController())
 
     try {
       // Snapshot the ids up front: `items` changes on every progress tick, and
@@ -200,10 +224,11 @@ export const useCompressStore = create<CompressState>((set, get) => ({
         .map((i) => i.id)
 
       for (const id of queued) {
+        if (signal.aborted) break
         const item = get().items.find((i) => i.id === id)
         if (!item || item.kind === 'unsupported') continue
 
-        patch(set, id, { status: 'running', progress: 0, error: undefined })
+        patch(set, id, { status: 'running', progress: 0, error: undefined, overLimit: false, rasterised: false })
 
         try {
           const settings: AllSettings = {
@@ -212,25 +237,50 @@ export const useCompressStore = create<CompressState>((set, get) => ({
             image: get().image,
             audio: get().audio,
           }
-          const result = await compressFile(item.file, item.kind, settings, (fraction) =>
-            patch(set, id, { progress: Math.max(0, Math.min(1, fraction)) }),
-          )
+          const { limit } = get()
+          const rungs = limit
+            ? fitRungs(item.kind, settings, limit, item.meta?.kind === 'audio' ? item.meta.seconds : undefined)
+            : [settings]
+
+          let result: { blob: Blob; name: string } | undefined
+          let used = settings
+          for (const rung of rungs) {
+            try {
+              const next = await cancellable(
+                signal,
+                (fraction) => patch(set, id, { progress: Math.max(0, Math.min(1, fraction)) }),
+                (onProgress) => compressFile(item.file, item.kind as FileKind, rung, onProgress),
+              )
+              if (!result || next.blob.size < result.blob.size) {
+                result = next
+                used = rung
+              }
+            } catch (err) {
+              // A harsher try that fails still leaves the one before it.
+              if (!result || signal.aborted) throw err
+            }
+            if (!limit || Math.min(result!.blob.size, item.file.size) <= limit) break
+          }
 
           // The output grew. That is a genuine result for an already-optimised
           // file, not a failure — so hand back the ORIGINAL and say so. The
           // alternative is a "compressor" that quietly returns something bigger
           // than what went in.
-          if (result.blob.size >= item.file.size) {
-            patch(set, id, {
-              status: 'done',
-              progress: 1,
-              keptOriginal: true,
-              result: { blob: item.file, name: item.file.name },
-            })
-          } else {
-            patch(set, id, { status: 'done', progress: 1, keptOriginal: false, result })
-          }
+          const keptOriginal = result!.blob.size >= item.file.size
+          const out = keptOriginal ? { blob: item.file, name: item.file.name } : result!
+          patch(set, id, {
+            status: 'done',
+            progress: 1,
+            keptOriginal,
+            result: out,
+            overLimit: !!limit && out.blob.size > limit,
+            rasterised: !keptOriginal && item.kind === 'pdf' && settings.pdf.level === 'light' && used.pdf.level !== 'light',
+          })
         } catch (err) {
+          if (err instanceof CancelledError || signal.aborted) {
+            patch(set, id, { status: 'queued', progress: 0 })
+            break
+          }
           patch(set, id, {
             status: 'failed',
             progress: 0,

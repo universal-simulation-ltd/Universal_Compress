@@ -119,7 +119,16 @@ export const tr: Dict = {
     takes_images: 'JPEG, PNG, WebP, AVIF, HEIC, GIF ve BMP yeniden kodlanır, isterseniz küçültülür. Hareketli GIF’ler hareketli kalır.',
     takes_audio: 'MP3, WAV, M4A, FLAC, OGG ve AIFF, MP3 veya M4A olarak yeniden kodlanır.',
   },
+  fit: {
+    title: 'Şunun altında kalsın',
+    off: 'Sınır yok',
+    email: 'E-posta ({size})',
+    other: 'Diğer, MB olarak',
+    over: 'İstenen boyutun altına inilemedi.',
+    rasterised: 'Sığması için sayfalar resme dönüştü: metin artık seçilemiyor.',
+  },
   action: {
+    cancel: 'İptal',
     compress_one: '{count} dosyayı sıkıştır',
     compress_other: '{count} dosyayı sıkıştır',
     again: 'Yeniden sıkıştır',

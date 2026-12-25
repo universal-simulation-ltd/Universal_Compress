@@ -131,7 +131,16 @@ export const en = {
     takes_images: 'JPEG, PNG, WebP, AVIF, HEIC, GIF and BMP, re-encoded and optionally resized. Animated GIFs stay animated.',
     takes_audio: 'MP3, WAV, M4A, FLAC, OGG and AIFF re-encoded to MP3 or M4A.',
   },
+  fit: {
+    title: 'Fit under',
+    off: 'No limit',
+    email: 'Email ({size})',
+    other: 'Other, in MB',
+    over: 'Couldn’t get under the size you asked for.',
+    rasterised: 'Its pages became pictures to fit, so the text can’t be selected.',
+  },
   action: {
+    cancel: 'Cancel',
     compress_one: 'Compress {count} file',
     compress_other: 'Compress {count} files',
     again: 'Compress again',

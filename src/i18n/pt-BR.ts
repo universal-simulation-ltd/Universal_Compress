@@ -119,7 +119,16 @@ export const ptBR: Dict = {
     takes_images: 'JPEG, PNG, WebP, AVIF, HEIC, GIF e BMP, recodificados e, se você quiser, redimensionados. GIFs animados continuam animados.',
     takes_audio: 'MP3, WAV, M4A, FLAC, OGG e AIFF recodificados em MP3 ou M4A.',
   },
+  fit: {
+    title: 'Ficar abaixo de',
+    off: 'Sem limite',
+    email: 'E-mail ({size})',
+    other: 'Outro, em MB',
+    over: 'Não deu para ficar abaixo do tamanho pedido.',
+    rasterised: 'As páginas viraram imagens para caber: o texto não pode mais ser selecionado.',
+  },
   action: {
+    cancel: 'Cancelar',
     compress_one: 'Comprimir {count} arquivo',
     compress_other: 'Comprimir {count} arquivos',
     again: 'Comprimir de novo',

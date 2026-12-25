@@ -1,4 +1,4 @@
-import { ValueChip, buttonClass } from '@unisim/sdk'
+import { SendToApp, ValueChip, buttonClass } from '@unisim/sdk'
 import { formatBytes, savingPercent } from '../../lib/layout'
 import { kindLabel } from '../../lib/kinds'
 import { useCompressStore, kindsPresent, totals } from '../../stores/compressStore'
@@ -7,6 +7,8 @@ import PdfPanel from './panels/PdfPanel'
 import VideoPanel from './panels/VideoPanel'
 import ImagePanel from './panels/ImagePanel'
 import AudioPanel from './panels/AudioPanel'
+import FitCard from './FitCard'
+import { PHONE } from '../../native/shell'
 
 /**
  * The column that adapts.
@@ -27,6 +29,8 @@ export default function OptionsColumn() {
 
   return (
     <div className="flex flex-col gap-4">
+      <FitCard />
+
       {kinds.map((kind) => {
         const count = kindLabel(t, kind, items.filter((i) => i.kind === kind).length)
         switch (kind) {
@@ -133,6 +137,7 @@ export function ActionCard() {
   const items = useCompressStore((s) => s.items)
   const running = useCompressStore((s) => s.running)
   const compressAll = useCompressStore((s) => s.compressAll)
+  const cancel = useCompressStore((s) => s.cancel)
   const requeueAll = useCompressStore((s) => s.requeueAll)
   const downloadAll = useCompressStore((s) => s.downloadAll)
 
@@ -144,11 +149,10 @@ export function ActionCard() {
   // halfway through a two-file run `pending === 0 && done > 0` is true, and a
   // card keyed on it announced "Ready to download" over a run still going.
   const allDone = sums.done === sums.eligible && sums.done > 0
+  const forPdf = items.filter((i) => i.result && (i.result.blob.type === 'application/pdf' || /^image\/(jpeg|png|webp)$/.test(i.result.blob.type)))
   const saved = savingPercent(sums.bytesInDone, sums.bytesOutDone)
 
-  const compressLabel = running
-    ? t('drop.compressing')
-    : allDone
+  const compressLabel = allDone
       ? t('action.again')
       : t.plural('action.compress', sums.pending)
 
@@ -229,23 +233,37 @@ export function ActionCard() {
             <button type="button" disabled={running} onClick={() => void downloadAll()} className={primary}>
               {downloadLabel}
             </button>
-            <button
+            {!running && <button
               type="button"
-              disabled={running}
               onClick={() => (allDone ? requeueAll() : void compressAll())}
               className={secondary}
             >
               {compressLabel}
-            </button>
+            </button>}
           </>
-        ) : (
+        ) : running ? null : (
           <button
             type="button"
-            disabled={running || sums.pending === 0}
+            disabled={sums.pending === 0}
             onClick={() => void compressAll()}
             className={primary}
           >
             {compressLabel}
+          </button>
+        )}
+
+        {/* PDFs and pictures can go straight on to Universal PDF, on this device. */}
+        {!running && !PHONE && forPdf.length > 0 && (
+          <SendToApp
+            to="pdf"
+            from="compress"
+            files={() => forPdf.map((i) => new File([i.result!.blob], i.result!.name, { type: i.result!.blob.type }))}
+          />
+        )}
+
+        {running && (
+          <button type="button" onClick={cancel} className={secondary}>
+            {t('action.cancel')}
           </button>
         )}
 

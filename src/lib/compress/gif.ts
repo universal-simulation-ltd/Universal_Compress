@@ -98,7 +98,13 @@ function encodeInWorker(
     worker.onmessage = (event: MessageEvent<GifWorkerReply>) => {
       const reply = event.data
       if (reply.type === 'progress') {
-        onProgress(reply.fraction)
+        try {
+          onProgress(reply.fraction)
+        } catch (err) {
+          // Cancelled.
+          worker.terminate()
+          reject(err)
+        }
         return
       }
       worker.terminate()

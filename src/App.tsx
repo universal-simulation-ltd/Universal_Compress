@@ -1,4 +1,4 @@
-import { UniversalAppsNavBar, UpdateNotice } from '@unisim/sdk'
+import { UniversalAppsNavBar, UpdateNotice, useReceivedFiles } from '@unisim/sdk'
 import AppMenu from './components/Header/AppMenu'
 import ProductLogo from './components/Header/ProductLogo'
 import CompressApp from './components/compress/CompressApp'
@@ -21,6 +21,9 @@ export default function App() {
   useSystemBarsStyle(theme)
   const running = useCompressStore((s) => s.running)
   const resetSettings = useCompressStore((s) => s.resetSettings)
+  // Files another Universal app has sent over, on this device.
+  const addFiles = useCompressStore((s) => s.addFiles)
+  useReceivedFiles('compress', ({ files }) => addFiles(files))
 
   return (
     // ⚠️ pt-[env(safe-area-inset-top)] is for the native (Capacitor) build, not

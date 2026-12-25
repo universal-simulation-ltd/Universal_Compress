@@ -170,6 +170,12 @@ function FileRow({ item, phone }: { item: Item; phone: PhoneRow | null }) {
           </p>
         )}
 
+        {(item.overLimit || item.rasterised) && (
+          <p className="mt-1 text-[11px] leading-snug text-amber-800 dark:text-amber-300">
+            {[item.overLimit && t('fit.over'), item.rasterised && t('fit.rasterised')].filter(Boolean).join(' ')}
+          </p>
+        )}
+
         {item.status === 'running' && (
           <div
             role="progressbar"

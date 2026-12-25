@@ -29,6 +29,8 @@ export function levelOptions(t: BasicTranslator): { value: Level; label: string 
 
 export interface PdfSettings {
   level: Level
+  /** Harsher than Maximum, used only to fit a file under a size. */
+  raster?: { renderScale: number; jpegQuality: number }
 }
 
 export const DEFAULT_PDF_SETTINGS: PdfSettings = { level: 'balanced' }
