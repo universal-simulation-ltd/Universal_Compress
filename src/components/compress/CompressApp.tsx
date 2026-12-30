@@ -53,6 +53,7 @@ export default function CompressApp() {
 
   return (
     <div className={`${CONTAINER} flex flex-col gap-4 py-5`}>
+      <h1 className="sr-only">Universal Compress</h1>
       <PrivacyNote
         theme={theme}
         repo="https://github.com/universal-simulation-ltd/Universal_Compress"

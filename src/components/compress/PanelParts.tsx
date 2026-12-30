@@ -55,7 +55,7 @@ export function Panel({
           )}
         </span>
         <span className="ml-auto flex shrink-0 items-center gap-2">
-          <span className="font-mono text-[11px] text-slate-400">{count}</span>
+          <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">{count}</span>
           <svg
             viewBox="0 0 12 12"
             aria-hidden="true"
@@ -120,7 +120,7 @@ export function Collapsible({
       >
         <span className="text-[10.5px] font-bold uppercase tracking-[0.09em] text-slate-600 dark:text-slate-300">{label}</span>
         {!open && summary && (
-          <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-400">{summary}</span>
+          <span className="min-w-0 flex-1 truncate text-[10.5px] text-slate-500 dark:text-slate-400">{summary}</span>
         )}
         <svg
           viewBox="0 0 12 12"
@@ -279,7 +279,7 @@ export function Toggle({
     >
       <span>
         <span className="block text-[12px] font-semibold text-slate-900 dark:text-slate-100">{label}</span>
-        <span className="block text-[10.5px] text-slate-400">{hint}</span>
+        <span className="block text-[10.5px] text-slate-500 dark:text-slate-400">{hint}</span>
       </span>
       <span
         className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
@@ -298,5 +298,5 @@ export function Blurb({ children }: { children: ReactNode }) {
 }
 
 export function Hint({ children }: { children: ReactNode }) {
-  return <p className="text-[10.5px] leading-relaxed text-slate-400">{children}</p>
+  return <p className="text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">{children}</p>
 }

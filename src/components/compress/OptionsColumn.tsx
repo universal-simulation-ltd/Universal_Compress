@@ -154,7 +154,8 @@ export function ActionCard() {
 
   const compressLabel = allDone
       ? t('action.again')
-      : t.plural('action.compress', sums.pending)
+      // Once a run is over, what is left may be only files that failed.
+      : t.plural(sums.failed > 0 && sums.failed === sums.pending ? 'action.retry' : 'action.compress', sums.pending)
 
   const downloadLabel =
     sums.done === 1 ? t('action.download') : t('action.download_zip', { count: t.num(sums.done) })
@@ -181,7 +182,7 @@ export function ActionCard() {
               ? t('action.ready_download')
               : t.plural('action.so_far', sums.done)}
         </span>
-        <span className="ml-auto font-mono text-[11px] tabular-nums text-slate-400">
+        <span className="ml-auto font-mono text-[11px] tabular-nums text-slate-600 dark:text-slate-400">
           {/* The before/after pair used to live here, in 11px grey, and the
               number people actually came for — what the file is NOW — was the
               smaller half of it. It has its own block below; this is back to
@@ -269,7 +270,7 @@ export function ActionCard() {
 
         {/* The saving used to be stated here as well; it is in the block
             above now, next to the number it is a saving ON. */}
-        <p className="text-center text-[10.5px] text-slate-500 dark:text-slate-400">
+        <p className="text-center text-[10.5px] text-slate-600 dark:text-slate-400">
           {t('action.straight')}
         </p>
       </div>

@@ -135,7 +135,7 @@ export default function VideoPanel({ count }: { count: string }) {
       </Collapsible>
 
       {/* Trimming is not here on purpose — see the note on VideoCompressSettings. */}
-      <p className="text-[10.5px] leading-relaxed text-slate-400">
+      <p className="text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">
         {t.rich('video.trim', {
           link: (
             <a

@@ -108,7 +108,7 @@ export default function KindStrip() {
               : kindLabel(t, g.kind, g.count)}
           </span>
           {g.kind !== 'unsupported' && (
-            <span className="text-[10.5px] tabular-nums text-slate-400">{formatBytes(t, g.bytes)}</span>
+            <span className="text-[10.5px] tabular-nums text-slate-500 dark:text-slate-400">{formatBytes(t, g.bytes)}</span>
           )}
         </div>
       ))}
@@ -135,7 +135,7 @@ export default function KindStrip() {
           </svg>
         </span>
         <span className="text-center text-[11.5px] font-bold leading-tight text-slate-700 dark:text-slate-200">{t('kinds.add')}</span>
-        <span className="text-[10.5px] text-slate-400">{t('kinds.or_drop')}</span>
+        <span className="text-[10.5px] text-slate-500 dark:text-slate-400">{t('kinds.or_drop')}</span>
       </div>
 
       <input {...add.inputProps} className="hidden" />

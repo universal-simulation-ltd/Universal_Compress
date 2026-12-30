@@ -47,6 +47,7 @@ export const en = {
     adds: 'Adds to the queue',
     here: 'Drop any file here',
     browse: 'or click to browse',
+    browse_tap: 'or tap to choose', // browse, on touch screens
     compressing: 'Compressing…',
     done_of: '{done} of {total} done',
     smallest: 'already as small as it goes',
@@ -143,6 +144,8 @@ export const en = {
     cancel: 'Cancel',
     compress_one: 'Compress {count} file',
     compress_other: 'Compress {count} files',
+    retry_one: 'Try {count} file again', // every file left failed the first time
+    retry_other: 'Try {count} files again',
     again: 'Compress again',
     download: 'Download the compressed file',
     download_zip: 'Download all {count} files as a ZIP',

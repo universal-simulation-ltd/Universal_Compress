@@ -90,7 +90,7 @@ function sources(dir: string): string[] {
     if (e.isDirectory()) return ['i18n', 'knowledge', 'generated'].includes(e.name) ? [] : sources(path)
     if (!/\.tsx?$/.test(e.name) || /\.test\.|\.d\.ts$/.test(e.name)) return []
     // The phone chrome's dictionaries; `i18n.test.ts` covers them.
-    return /native\/(strings|appStrings)\.ts$/.test(path) ? [] : [path]
+    return /native[\\/](strings|appStrings)\.ts$/.test(path) ? [] : [path]
   })
 }
 

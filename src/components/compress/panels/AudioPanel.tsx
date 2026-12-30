@@ -83,7 +83,7 @@ export default function AudioPanel({ count }: { count: string }) {
         />
       </Collapsible>
 
-      <p className="text-[10.5px] leading-relaxed text-slate-400">
+      <p className="text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400">
         {t('audio.footnote')}
       </p>
     </Panel>

@@ -122,7 +122,7 @@ function EmptyCentre({ over }: { over: boolean }) {
       <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
         PDF · MP4 · MOV · JPEG · PNG · WebP · MP3 · WAV · M4A
       </span>
-      <span className="mt-1 text-[11px] text-slate-400">{t('drop.browse')}</span>
+      <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400"><span className="pointer-coarse:hidden">{t('drop.browse')}</span><span className="hidden pointer-coarse:inline">{t('drop.browse_tap')}</span></span>
     </>
   )
 }
@@ -138,7 +138,7 @@ function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
       <>
         <span className="text-[34px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.pct(pct)}</span>
         <span className="mt-1.5 text-[12px] font-semibold text-slate-600 dark:text-slate-300">{t('drop.compressing')}</span>
-        <span className="text-[11px] tabular-nums text-slate-400">
+        <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">
           {t('drop.done_of', { done: t.num(sums.done), total: t.num(sums.eligible) })}
         </span>
       </>
@@ -154,16 +154,33 @@ function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
     return (
       <>
         <span
-          className={`text-[38px] font-bold leading-none tabular-nums ${grew ? 'text-slate-400' : 'text-[#2F9E57] dark:text-emerald-400'}`}
+          className={`text-[38px] font-bold leading-none tabular-nums ${grew ? 'text-slate-500 dark:text-slate-400' : 'text-[#2F9E57] dark:text-emerald-400'}`}
         >
           {grew ? t.pct(0) : `−${t.pct(saved)}`}
         </span>
         <span className="mt-1.5 text-[12px] font-semibold tabular-nums text-slate-700 dark:text-slate-200">
           {formatBytes(t, sums.bytesInDone)} → {formatBytes(t, sums.bytesOutDone)}
         </span>
-        <span className="text-[11px] text-slate-400">
+        <span className="text-[11px] text-slate-500 dark:text-slate-400">
           {grew ? t('drop.smallest') : t.plural('drop.compressed', sums.done)}
         </span>
+      </>
+    )
+  }
+
+  // Some done, some not: the ring's fill is the part that is done, so the
+  // number in it counts the same thing. It used to say "3 files ready" over a
+  // part-full ring when one of the three had failed.
+  if (sums.done > 0) {
+    return (
+      <>
+        <span className="text-[30px] font-bold leading-none tabular-nums text-slate-900 dark:text-slate-100">{t.num(sums.done)}</span>
+        <span className="mt-1 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
+          {t('drop.done_of', { done: t.num(sums.done), total: t.num(sums.eligible) })}
+        </span>
+        {sums.failed > 0 && (
+          <span className="mt-1 text-[11px] text-red-700 dark:text-red-400">{t.plural('list.say_failed', sums.failed)}</span>
+        )}
       </>
     )
   }
@@ -176,8 +193,8 @@ function LoadedCentre({ items, running }: { items: Item[]; running: boolean }) {
       <span className="mt-1 text-[12px] font-semibold text-slate-600 dark:text-slate-300">
         {t.plural('drop.ready', sums.eligible)}
       </span>
-      <span className="text-[11px] tabular-nums text-slate-400">{formatBytes(t, sums.bytesIn)}</span>
-      <span className="mt-1.5 text-[10.5px] text-slate-400">{t('drop.more')}</span>
+      <span className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">{formatBytes(t, sums.bytesIn)}</span>
+      <span className="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400">{t('drop.more')}</span>
     </>
   )
 }
