@@ -8,7 +8,10 @@ import App from './App'
 import { PHONE } from './native/shell'
 import { I18nRoot } from './i18n'
 import { useCompressStore } from './stores/compressStore'
+import { installAndroidBack } from './native/androidBack'
 import './index.css'
+
+installAndroidBack()
 
 // The suite's key buttons and tray tabs, used as class strings (SDK 0.216,
 // BRANDING.md → Buttons, Tabs).
