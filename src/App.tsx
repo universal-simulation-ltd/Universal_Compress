@@ -1,10 +1,10 @@
-import { UniversalAppsNavBar, UpdateNotice, useReceivedFiles } from '@unisim/sdk'
+import { UniversalAppsNavBar, UpdateNotice, useLeaveWarning, useReceivedFiles } from '@unisim/sdk'
 import AppMenu from './components/Header/AppMenu'
 import ProductLogo from './components/Header/ProductLogo'
 import CompressApp from './components/compress/CompressApp'
 import { ABOUT, REPO_URL } from './lib/aboutApp'
 import { CONTAINER } from './lib/layout'
-import { useCompressStore } from './stores/compressStore'
+import { hasUnsaved, useCompressStore } from './stores/compressStore'
 import { useThemeStore } from './stores/themeStore'
 import { useSystemBarsStyle } from './lib/systemBars'
 import { KNOWLEDGE_BASE } from './knowledge'
@@ -20,6 +20,9 @@ export default function App() {
   // The native status bar (its strip on Android, and the glyphs) follows it.
   useSystemBarsStyle(theme)
   const running = useCompressStore((s) => s.running)
+  // Asked about before the tab closes, and before switching between a personal
+  // and a work account, which reloads the page.
+  useLeaveWarning(useCompressStore(hasUnsaved))
   const resetSettings = useCompressStore((s) => s.resetSettings)
   // Files another Universal app has sent over, on this device.
   const addFiles = useCompressStore((s) => s.addFiles)

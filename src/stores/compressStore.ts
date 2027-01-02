@@ -43,6 +43,8 @@ export interface Item {
    */
   meta?: ProbeMeta
   result?: { blob: Blob; name: string }
+  /** The result has been downloaded. */
+  saved?: boolean
   /** The message as it was thrown, in English; `errorText` translates it on the row. */
   error?: string
   /**
@@ -273,6 +275,7 @@ export const useCompressStore = create<CompressState>((set, get) => ({
             progress: 1,
             keptOriginal,
             result: out,
+            saved: false,
             overLimit: !!limit && out.blob.size > limit,
             rasterised: !keptOriginal && item.kind === 'pdf' && settings.pdf.level === 'light' && used.pdf.level !== 'light',
           })
@@ -316,15 +319,17 @@ export const useCompressStore = create<CompressState>((set, get) => ({
     const item = get().items.find((i) => i.id === id)
     if (!item?.result) return
     saveBlob(item.result.blob, item.result.name)
+    patch(set, id, { saved: true })
   },
 
   async downloadAll() {
     const done = get()
       .items.filter((i) => i.result)
-      .map((i) => ({ name: i.result!.name, blob: i.result!.blob }))
+      .map((i) => i.result!)
     if (done.length === 0) return
-    if (done.length === 1) return saveBlob(done[0].blob, done[0].name)
-    saveBlob(await createZip(uniqueNames(done)), 'compressed-files.zip')
+    if (done.length === 1) saveBlob(done[0].blob, done[0].name)
+    else saveBlob(await createZip(uniqueNames(done.map(({ name, blob }) => ({ name, blob })))), 'compressed-files.zip')
+    set((s) => ({ items: s.items.map((i) => (i.result && done.includes(i.result) ? { ...i, saved: true } : i)) }))
   },
 }))
 
@@ -397,6 +402,14 @@ export function kindsPresent(items: Item[]): FileKind[] {
   const seen = new Set<FileKind>()
   for (const i of items) if (i.kind !== 'unsupported') seen.add(i.kind)
   return (['video', 'pdf', 'image', 'audio'] as FileKind[]).filter((k) => seen.has(k))
+}
+
+/**
+ * Leaving now would lose something: a run in progress, or a smaller file nobody
+ * has downloaded. A file that came back as it went in is on the disk already.
+ */
+export function hasUnsaved(s: Pick<CompressState, 'items' | 'running'>): boolean {
+  return s.running || s.items.some((i) => i.result && !i.keptOriginal && !i.saved)
 }
 
 export interface Totals {
